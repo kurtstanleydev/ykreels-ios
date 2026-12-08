@@ -43,10 +43,10 @@ public final class DramaRepository: Sendable {
         }
     }
 
-    /// Fetches all dramas ordered by creation date descending, preserving insertion order on ties.
+    /// Fetches all dramas in canonical catalog insertion order.
     public func fetchAllDramas() throws -> [Drama] {
         try database.reader.read { db in
-            let rows = try Row.fetchAll(db, sql: "SELECT * FROM dramas ORDER BY created_at DESC, rowid ASC")
+            let rows = try Row.fetchAll(db, sql: "SELECT * FROM dramas ORDER BY rowid ASC")
             return rows.compactMap { parseDrama(from: $0) }
         }
     }
@@ -70,7 +70,7 @@ public final class DramaRepository: Sendable {
                 arguments.append(contentsOf: [pat, pat, pat, pat])
             }
 
-            let sql = "SELECT * FROM dramas WHERE \(conditions.joined(separator: " OR ")) ORDER BY created_at DESC, rowid ASC"
+            let sql = "SELECT * FROM dramas WHERE \(conditions.joined(separator: " OR ")) ORDER BY rowid ASC"
             let rows = try Row.fetchAll(db, sql: sql, arguments: StatementArguments(arguments))
             return rows.compactMap { parseDrama(from: $0) }
         }

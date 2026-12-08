@@ -37,6 +37,9 @@ public final class CuratedDramaCatalog: DramaCatalogService, @unchecked Sendable
     }
 
     public func getFeaturedDrama() async throws -> Drama {
+        if let featured = try await getDrama(id: CuratedCatalogData.featuredDramaId) {
+            return featured
+        }
         let all = try await getAllDramas()
         guard let drama = all.first else {
             throw ReelError.dramaNotFound("No featured drama available")
