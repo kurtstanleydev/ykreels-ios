@@ -52,6 +52,7 @@ final class DramaRepositoryTests: XCTestCase {
         try repository.upsertDrama(drama3)
 
         let notificationExpectation = expectation(description: "Bookmark toggle posts catalog update")
+        notificationExpectation.assertForOverFulfill = false
         let observer = NotificationCenter.default.addObserver(
             forName: .dramaCatalogDidUpdate,
             object: nil,

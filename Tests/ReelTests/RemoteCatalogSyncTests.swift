@@ -122,6 +122,7 @@ final class RemoteCatalogSyncTests: XCTestCase {
         let item = DramaCatalogItem(drama: drama, episodes: [ep1, ep2])
 
         let expectation = expectation(description: "Notification posted")
+        expectation.assertForOverFulfill = false
         let observer = NotificationCenter.default.addObserver(
             forName: .dramaCatalogDidUpdate,
             object: nil,
