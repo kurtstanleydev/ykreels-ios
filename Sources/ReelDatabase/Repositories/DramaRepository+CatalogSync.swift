@@ -3,22 +3,37 @@ import GRDB
 import ReelCore
 
 extension Notification.Name {
-    /// Notification posted whenever new or updated dramas/episodes are synced into SQLite.
+    /// Notification posted whenever dramas, episodes, or bookmarks change in SQLite.
     public static let dramaCatalogDidUpdate = Notification.Name("ReelDramaCatalogDidUpdate")
 }
 
 extension DramaRepository {
+    public static let seedVersionDefaultsKey = "ykreels.catalog.seed_version"
+    public static let currentCatalogSeedVersion = 4
 
-    /// Atomically upserts an array of dramas and their full episode sets in a single SQLite transaction.
-    /// Posts `.dramaCatalogDidUpdate` upon successful commit.
-    public func upsertCatalogItems(_ items: [DramaCatalogItem]) throws {
+    /// Atomically upserts dramas and episodes in one SQLite transaction.
+    /// When `pruneRemoved` is true, deletes stale dramas and episodes not in `items`
+    /// while preserving user `isBookmarked` flags, download states, and valid `playback_progress`.
+    public func upsertCatalogItems(_ items: [DramaCatalogItem], pruneRemoved: Bool = false) throws {
         guard !items.isEmpty else { return }
 
         try database.writer.write { db in
+            if pruneRemoved {
+                let incomingDramaIds = items.map(\.drama.id)
+                let placeholders = Array(repeating: "?", count: incomingDramaIds.count).joined(separator: ", ")
+                try db.execute(
+                    sql: "DELETE FROM dramas WHERE id NOT IN (\(placeholders))",
+                    arguments: StatementArguments(incomingDramaIds)
+                )
+            }
+
             for item in items {
-                try self.executeUpsertDrama(db, drama: item.drama)
+                try self.executeUpsertDrama(db, drama: item.drama, preserveBookmark: true)
+                if pruneRemoved {
+                    try self.pruneStaleEpisodes(db, dramaId: item.drama.id, validEpisodes: item.episodes)
+                }
                 for episode in item.episodes {
-                    try self.executeUpsertEpisode(db, episode: episode)
+                    try self.executeUpsertEpisode(db, episode: episode, preserveDownloadState: true)
                 }
             }
         }
@@ -28,19 +43,24 @@ extension DramaRepository {
         }
     }
 
-    /// Seeds curated catalog items into the local SQLite database if empty or containing stale placeholder seeds.
-    public func seedCatalogItemsIfNeeded(_ items: [DramaCatalogItem]) {
+    /// Atomically replaces the local catalog with `items`, pruning any obsolete series or episodes
+    /// while preserving user bookmarks and valid watch progress on surviving series.
+    public func replaceCatalogItems(_ items: [DramaCatalogItem]) throws {
+        try upsertCatalogItems(items, pruneRemoved: true)
+    }
+
+    /// Seeds curated catalog items if the database is empty, outdated, or missing the active catalog sentinel.
+    public func seedCatalogItemsIfNeeded(_ items: [DramaCatalogItem], userDefaults: UserDefaults = .standard) {
+        guard let sentinelId = items.first?.drama.id else { return }
         do {
-            let hasFreshCatalog = try database.reader.read { db in
-                try (Int.fetchOne(db, sql: "SELECT COUNT(*) FROM dramas WHERE id = 'taming-my-bullies'") ?? 0) > 0
+            let storedVersion = userDefaults.integer(forKey: Self.seedVersionDefaultsKey)
+            let hasSentinel = try database.reader.read { db in
+                (try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM dramas WHERE id = ?", arguments: [sentinelId]) ?? 0) > 0
             }
-            if !hasFreshCatalog {
-                // Database is either empty or contains outdated placeholder seeds; wipe old and seed fresh
-                try database.writer.write { db in
-                    try db.execute(sql: "DELETE FROM episodes")
-                    try db.execute(sql: "DELETE FROM dramas")
-                }
-                try upsertCatalogItems(items)
+
+            if storedVersion < Self.currentCatalogSeedVersion || !hasSentinel {
+                try replaceCatalogItems(items)
+                userDefaults.set(Self.currentCatalogSeedVersion, forKey: Self.seedVersionDefaultsKey)
             }
         } catch {
             // Keep resilient if database is locked or migrating
@@ -67,6 +87,17 @@ extension DramaRepository {
         return try dramas.map { drama in
             let episodes = try fetchEpisodes(dramaId: drama.id)
             return DramaCatalogItem(drama: drama, episodes: episodes)
+        }
+    }
+
+    /// Fetches all bookmarked dramas ordered by most recently updated.
+    public func fetchBookmarkedDramas() throws -> [Drama] {
+        try database.reader.read { db in
+            let rows = try Row.fetchAll(
+                db,
+                sql: "SELECT * FROM dramas WHERE is_bookmarked = 1 ORDER BY updated_at DESC, rowid ASC"
+            )
+            return rows.compactMap { self.parseDrama(from: $0) }
         }
     }
 
@@ -98,5 +129,27 @@ extension DramaRepository {
             return self.parsePlaybackProgress(from: row)
         }
     }
-}
 
+    /// Fetches all active playback progress records ordered by most recently watched.
+    public func fetchAllPlaybackProgress() throws -> [PlaybackProgress] {
+        try database.reader.read { db in
+            let rows = try Row.fetchAll(db, sql: "SELECT * FROM playback_progress ORDER BY updated_at DESC")
+            return rows.compactMap { self.parsePlaybackProgress(from: $0) }
+        }
+    }
+
+    private func pruneStaleEpisodes(_ db: Database, dramaId: String, validEpisodes: [Episode]) throws {
+        guard !validEpisodes.isEmpty else {
+            try db.execute(sql: "DELETE FROM episodes WHERE drama_id = ?", arguments: [dramaId])
+            return
+        }
+        let validIds = validEpisodes.map(\.id)
+        let placeholders = Array(repeating: "?", count: validIds.count).joined(separator: ", ")
+        var args: [DatabaseValueConvertible] = [dramaId]
+        args.append(contentsOf: validIds)
+        try db.execute(
+            sql: "DELETE FROM episodes WHERE drama_id = ? AND id NOT IN (\(placeholders))",
+            arguments: StatementArguments(args)
+        )
+    }
+}

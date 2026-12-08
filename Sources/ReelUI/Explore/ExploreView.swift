@@ -1,79 +1,150 @@
 import SwiftUI
 import ReelCore
-import ReelEngine
-import ReelPlayer
 import ReelDatabase
+import ReelEngine
 
-/// Immersive Explore & Drama catalog tab.
-/// Features StoryReel/ReelShort standard 160x230 poster cards, Apple glassmorphism,
-/// Sakura Pink accents, and instant-play switching.
+/// Flagship StoryReels x Apple TV+ Discover tab.
+/// Features a custom header, swipeable Hero Spotlight Carousel, Continue Watching rail,
+/// in-place category filter pills, 2-column vertical poster grid, and pull-to-refresh.
 @MainActor
 public struct ExploreView: View {
+    @State private var allDramas: [Drama] = []
+    @State private var continueWatching: [ContinueWatchingItem] = []
+    @State private var selectedGenre: String = "All"
+    @State private var isSearchExpanded: Bool = false
     @State private var searchText: String = ""
-    @State private var selectedDrama: Drama = WrongMatchRightCrushData.drama
-    @State private var allDramas: [Drama] = [WrongMatchRightCrushData.drama]
-    @State private var allEpisodes: [Episode] = WrongMatchRightCrushData.episodes
-    private var featured: Drama { selectedDrama }
+    @State private var isRefreshing: Bool = false
+    @State private var detailDrama: Drama?
+
+    private let gridColumns = [
+        GridItem(.flexible(), spacing: 14),
+        GridItem(.flexible(), spacing: 14)
+    ]
 
     public init() {}
 
     public var body: some View {
-        NavigationStack {
-            ScrollView(.vertical, showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 22) {
-                    searchBar
-                    if !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                        ExploreSearchResultsView(
-                            searchText: searchText,
-                            allEpisodes: allEpisodes,
-                            selectedDrama: selectedDrama,
-                            onSelectDrama: { switchToDrama($0) },
-                            onSelectEpisode: { ep in
-                                Task {
-                                    let drama = try? await CuratedDramaCatalog.shared.getDrama(id: ep.dramaId)
-                                    let eps = (try? await CuratedDramaCatalog.shared.getEpisodes(dramaId: ep.dramaId)) ?? [ep]
-                                    let targetIdx = eps.firstIndex(where: { $0.id == ep.id }) ?? max(0, ep.episodeNumber - 1)
-                                    PlayerPoolCoordinator.shared.loadEpisodes(
-                                        eps,
-                                        dramaTitle: drama?.title ?? selectedDrama.title,
-                                        coverURL: drama?.coverURL ?? selectedDrama.coverURL,
-                                        startingAt: targetIdx
-                                    )
-                                    AppNavigationCoordinator.shared.switchToFeed()
-                                }
-                            }
-                        )
-                    } else {
-                        featuredHeroCard
-                        allDramasShelf
-                        genresSection
-                        castSection
-                    }
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
-                .padding(.bottom, 80)
+        VStack(spacing: 0) {
+            headerBar
+
+            if isSearchExpanded {
+                searchBar
+                    .transition(.opacity.combined(with: .move(edge: .top)))
             }
-            .background(ReelTheme.pureBlack)
-            .navigationTitle("Explore")
-            #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
-            #endif
-            .task {
-                await loadCatalog()
-                await CuratedDramaCatalog.shared.syncFromRemote()
-                await loadCatalog()
-            }
+
+            mainScrollBody
+        }
+        .background(ReelTheme.pureBlack)
+        .task { await reloadAll() }
+        .onAppear { loadContinueWatching() }
+        .onReceive(NotificationCenter.default.publisher(for: .dramaCatalogDidUpdate)) { _ in
+            Task { await reloadAll() }
+        }
+        .sheet(item: $detailDrama) { drama in
+            detailSheet(for: drama)
         }
     }
 
-    // MARK: - Search Bar
+    private var mainScrollBody: some View {
+        ScrollView(.vertical, showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 24) {
+                if !trimmedSearchText.isEmpty {
+                    ExploreSearchResultsView(
+                        searchText: trimmedSearchText,
+                        allDramas: allDramas,
+                        onSelectDrama: { detailDrama = $0 },
+                        onSelectEpisode: { playSearchedEpisode($0) }
+                    )
+                } else {
+                    discoverContent
+                }
+            }
+            .padding(.top, 10)
+            .padding(.bottom, 96)
+        }
+        .refreshable {
+            await handlePullToRefresh()
+        }
+    }
+
+    private func detailSheet(for drama: Drama) -> some View {
+        DramaDetailSheet(
+            drama: drama,
+            onPlayEpisode: { selectedDrama, episodes, index, seek in
+                AppNavigationCoordinator.shared.playDrama(
+                    selectedDrama,
+                    episodes: episodes,
+                    startingAt: index,
+                    initialSeek: seek
+                )
+            },
+            onBookmarkChanged: { _, _ in
+                Task { await reloadAll() }
+            }
+        )
+    }
+
+    private var trimmedSearchText: String {
+        searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private var headerBar: some View {
+        HStack(spacing: 10) {
+            HStack(spacing: 5) {
+                Text("YKReels")
+                    .font(.system(size: 24, weight: .heavy, design: .rounded))
+                    .foregroundColor(ReelTheme.textPrimary)
+
+                Circle()
+                    .fill(ReelTheme.sakuraPink)
+                    .frame(width: 7, height: 7)
+                    .offset(y: -5)
+            }
+
+            liveStatusPill
+
+            Spacer()
+
+            Button(action: toggleSearchBar) {
+                Image(systemName: isSearchExpanded ? "xmark" : "magnifyingglass")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundColor(isSearchExpanded ? ReelTheme.sakuraPink : ReelTheme.textPrimary)
+                    .frame(width: 38, height: 38)
+                    .background(.ultraThinMaterial)
+                    .clipShape(Circle())
+                    .overlay(Circle().strokeBorder(ReelTheme.glassBorder, lineWidth: 0.5))
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+        .padding(.bottom, 10)
+    }
+
+    private var liveStatusPill: some View {
+        HStack(spacing: 5) {
+            Circle()
+                .fill(isRefreshing ? ReelTheme.sakuraMist : ReelTheme.sakuraPink)
+                .frame(width: 6, height: 6)
+
+            Text(isRefreshing ? "Syncing" : "Live")
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundColor(ReelTheme.textSecondary)
+        }
+        .padding(.horizontal, 9)
+        .padding(.vertical, 4)
+        .background(.ultraThinMaterial)
+        .clipShape(Capsule())
+        .overlay(Capsule().strokeBorder(ReelTheme.glassBorder, lineWidth: 0.5))
+    }
+
     private var searchBar: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
+                .font(.subheadline)
                 .foregroundColor(ReelTheme.textSecondary)
 
-            TextField("Search dramas, genres, cast...", text: $searchText)
+            TextField("Search series, genres, episodes...", text: $searchText)
                 .font(.subheadline)
                 .foregroundColor(ReelTheme.textPrimary)
 
@@ -82,255 +153,190 @@ public struct ExploreView: View {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundColor(ReelTheme.textTertiary)
                 }
+                .buttonStyle(.plain)
             }
         }
-        .padding(12)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
         .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: ReelTheme.cornerRadiusMedium))
+        .clipShape(RoundedRectangle(cornerRadius: ReelTheme.cornerRadiusMedium, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: ReelTheme.cornerRadiusMedium)
+            RoundedRectangle(cornerRadius: ReelTheme.cornerRadiusMedium, style: .continuous)
                 .strokeBorder(ReelTheme.glassBorder, lineWidth: 0.5)
         )
-        .padding(.horizontal)
+        .padding(.horizontal, 16)
+        .padding(.bottom, 8)
     }
 
-    // MARK: - Featured Hero Card
-    private var featuredHeroCard: some View {
-        Button(action: { switchToDrama(featured) }) {
-            ZStack(alignment: .bottomLeading) {
-                DramaCoverImage(drama: featured, cornerRadius: ReelTheme.cornerRadiusLarge)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 280)
-
-                LinearGradient(
-                    colors: [Color.clear, Color.black.opacity(0.3), Color.black.opacity(0.92)],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-                .clipShape(RoundedRectangle(cornerRadius: ReelTheme.cornerRadiusLarge))
-
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(spacing: 6) {
-                        Text("FEATURED SERIES")
-                            .font(.system(size: 11, weight: .heavy))
-                            .foregroundColor(ReelTheme.sakuraPink)
-                            .tracking(1.4)
-
-                        Spacer()
-
-                        Text("\(featured.totalEpisodes) Episodes")
-                            .font(.caption2.bold())
-                            .foregroundColor(ReelTheme.sakuraMist)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 3)
-                            .background(.ultraThinMaterial)
-                            .clipShape(Capsule())
-                    }
-
-                    Text(featured.title)
-                        .font(.title2)
-                        .fontWeight(.bold)
-                        .foregroundColor(ReelTheme.textPrimary)
-                        .lineLimit(2)
-
-                    Text(featured.synopsis)
-                        .font(.caption)
-                        .foregroundColor(ReelTheme.textSecondary)
-                        .lineLimit(2)
-
-                    HStack(spacing: 12) {
-                        HStack(spacing: 6) {
-                            Image(systemName: "play.fill")
-                                .font(.caption.bold())
-                            Text("Watch Now")
-                                .font(.subheadline.bold())
-                        }
-                        .foregroundColor(.black)
-                        .padding(.horizontal, 18)
-                        .padding(.vertical, 9)
-                        .background(ReelTheme.sakuraPink)
-                        .clipShape(Capsule())
-
-                        Text(featured.genresDisplay)
-                            .font(.caption)
-                            .foregroundColor(ReelTheme.sakuraMist)
-                    }
-                    .padding(.top, 4)
-                }
-                .padding(18)
-            }
-            .overlay(
-                RoundedRectangle(cornerRadius: ReelTheme.cornerRadiusLarge)
-                    .strokeBorder(ReelTheme.sakuraPink.opacity(0.35), lineWidth: 0.8)
+    @ViewBuilder
+    private var discoverContent: some View {
+        if !spotlightDramas.isEmpty {
+            HeroSpotlightCarousel(
+                dramas: spotlightDramas,
+                onWatchNow: { watchDramaNow($0) },
+                onOpenDetails: { detailDrama = $0 },
+                onToggleBookmark: { toggleBookmark(for: $0) }
             )
-            .padding(.horizontal)
+        }
+
+        if !continueWatching.isEmpty {
+            ContinueWatchingRail(
+                items: continueWatching,
+                onResume: { resumeItem($0) }
+            )
+        }
+
+        categoryFilterBar
+        catalogGridSection
+    }
+
+    private var spotlightDramas: [Drama] {
+        Array(allDramas.prefix(4))
+    }
+
+    private var availableGenres: [String] {
+        var seen = Set<String>()
+        var result: [String] = ["All"]
+        for drama in allDramas {
+            for genre in drama.genres where seen.insert(genre).inserted {
+                result.append(genre)
+            }
+        }
+        return result
+    }
+
+    private var filteredDramas: [Drama] {
+        guard selectedGenre != "All" else { return allDramas }
+        return allDramas.filter { $0.genres.contains(selectedGenre) }
+    }
+
+    private var categoryFilterBar: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(availableGenres, id: \.self) { genre in
+                    genrePill(genre)
+                }
+            }
+            .padding(.horizontal, 16)
+        }
+    }
+
+    private func genrePill(_ genre: String) -> some View {
+        let isSelected = selectedGenre == genre
+        return Button(action: {
+            withAnimation(ReelTheme.fastSpring) { selectedGenre = genre }
+        }) {
+            Text(genre)
+                .font(.caption.weight(isSelected ? .bold : .semibold))
+                .foregroundColor(isSelected ? .black : ReelTheme.textPrimary)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(isSelected ? AnyShapeStyle(ReelTheme.sakuraPink) : AnyShapeStyle(.ultraThinMaterial))
+                .clipShape(Capsule())
+                .overlay(
+                    Capsule().strokeBorder(
+                        isSelected ? Color.clear : ReelTheme.glassBorder,
+                        lineWidth: 0.5
+                    )
+                )
         }
         .buttonStyle(.plain)
     }
 
-    // MARK: - All Dramas Shelf
-    private var allDramasShelf: some View {
-        VStack(alignment: .leading, spacing: 12) {
+    private var catalogGridSection: some View {
+        VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Text("Top Series (\(allDramas.count))")
-                    .font(.headline)
-                    .fontWeight(.bold)
+                Text(selectedGenre == "All" ? "All Series" : selectedGenre)
+                    .font(.headline.weight(.bold))
                     .foregroundColor(ReelTheme.textPrimary)
 
                 Spacer()
 
-                Text("Swipe to explore")
-                    .font(.caption)
-                    .foregroundColor(ReelTheme.textTertiary)
+                Text("\(filteredDramas.count) titles")
+                    .font(.caption.weight(.medium))
+                    .foregroundColor(ReelTheme.textSecondary)
             }
-            .padding(.horizontal)
+            .padding(.horizontal, 16)
 
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 14) {
-                    ForEach(allDramas) { drama in
-                        Button(action: { switchToDrama(drama) }) {
-                            VStack(alignment: .leading, spacing: 8) {
-                                ZStack(alignment: .bottomLeading) {
-                                    // Poster Layer
-                                    DramaCoverImage(drama: drama, cornerRadius: ReelTheme.cornerRadiusMedium)
-                                        .frame(width: 160, height: 230)
-
-                                    // Contrast Vignette at bottom
-                                    LinearGradient(
-                                        colors: [Color.clear, Color.black.opacity(0.85)],
-                                        startPoint: .top,
-                                        endPoint: .bottom
-                                    )
-                                    .frame(height: 80)
-                                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-                                    .clipShape(RoundedRectangle(cornerRadius: ReelTheme.cornerRadiusMedium))
-
-                                    // Episode Count Tag
-                                    Text("\(drama.totalEpisodes) Eps")
-                                        .font(.system(size: 11, weight: .bold))
-                                        .foregroundColor(ReelTheme.sakuraPink)
-                                        .padding(.horizontal, 8)
-                                        .padding(.vertical, 4)
-                                        .background(.ultraThinMaterial)
-                                        .clipShape(Capsule())
-                                        .overlay(Capsule().strokeBorder(ReelTheme.glassBorder, lineWidth: 0.5))
-                                        .padding(10)
-                                }
-                                .frame(width: 160, height: 230)
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: ReelTheme.cornerRadiusMedium)
-                                        .strokeBorder(ReelTheme.glassBorder, lineWidth: 0.6)
-                                )
-
-                                Text(drama.title)
-                                    .font(.headline)
-                                    .fontWeight(.bold)
-                                    .foregroundColor(ReelTheme.textPrimary)
-                                    .lineLimit(2)
-                                    .multilineTextAlignment(.leading)
-                                    .frame(width: 160, alignment: .leading)
-
-                                Text(drama.genresDisplay)
-                                    .font(.caption)
-                                    .foregroundColor(ReelTheme.textSecondary)
-                                    .lineLimit(1)
-                                    .frame(width: 160, alignment: .leading)
-                            }
-                        }
-                        .buttonStyle(.plain)
+            LazyVGrid(columns: gridColumns, spacing: 18) {
+                ForEach(filteredDramas) { drama in
+                    DramaPosterCard(drama: drama) {
+                        detailDrama = drama
                     }
                 }
-                .padding(.horizontal)
             }
+            .padding(.horizontal, 16)
+            .animation(ReelTheme.fastSpring, value: selectedGenre)
         }
     }
 
+    private func toggleSearchBar() {
+        withAnimation(ReelTheme.butterSpring) {
+            isSearchExpanded.toggle()
+            if !isSearchExpanded { searchText = "" }
+        }
+    }
 
-    private func switchToDrama(_ drama: Drama) {
-        selectedDrama = drama
+    private func reloadAll() async {
+        let loaded = (try? await CuratedDramaCatalog.shared.getAllDramas()) ?? []
+        allDramas = loaded
+        if selectedGenre != "All" && !availableGenres.contains(selectedGenre) {
+            selectedGenre = "All"
+        }
+        loadContinueWatching()
+    }
+
+    private func loadContinueWatching() {
+        let records = (try? DramaRepository.shared.fetchAllPlaybackProgress()) ?? []
+        let dramaLookup = Dictionary(uniqueKeysWithValues: allDramas.map { ($0.id, $0) })
+        continueWatching = records.compactMap { progress in
+            let drama = dramaLookup[progress.dramaId] ?? (try? DramaRepository.shared.fetchDrama(id: progress.dramaId))
+            guard let resolved = drama else { return nil }
+            return ContinueWatchingItem(drama: resolved, progress: progress)
+        }
+    }
+
+    private func handlePullToRefresh() async {
+        isRefreshing = true
+        await CuratedDramaCatalog.shared.syncFromRemote(force: true)
+        await reloadAll()
+        isRefreshing = false
+    }
+
+    private func watchDramaNow(_ drama: Drama) {
         Task {
-            if let episodes = try? await CuratedDramaCatalog.shared.getEpisodes(dramaId: drama.id), !episodes.isEmpty {
-                self.allEpisodes = episodes
-                PlayerPoolCoordinator.shared.loadEpisodes(episodes, dramaTitle: drama.title, coverURL: drama.coverURL, startingAt: 0)
-                AppNavigationCoordinator.shared.switchToFeed()
-            }
+            let episodes = (try? await CuratedDramaCatalog.shared.getEpisodes(dramaId: drama.id)) ?? []
+            guard !episodes.isEmpty else { return }
+            let progress = try? DramaRepository.shared.fetchPlaybackProgress(dramaId: drama.id)
+            let startIdx = progress.flatMap { prog in
+                episodes.firstIndex(where: { $0.episodeNumber == prog.lastEpisodeNumber })
+            } ?? 0
+            let seek = (progress?.isCompleted == true) ? 0.0 : (progress?.playheadSeconds ?? 0.0)
+            AppNavigationCoordinator.shared.playDrama(drama, episodes: episodes, startingAt: startIdx, initialSeek: seek)
         }
     }
 
-    private func loadCatalog() async {
-        if let dramas = try? await CuratedDramaCatalog.shared.getAllDramas(), !dramas.isEmpty {
-            self.allDramas = dramas
-            if !dramas.contains(where: { $0.id == selectedDrama.id }), let first = dramas.first {
-                self.selectedDrama = first
-            }
-        }
-        if let episodes = try? await CuratedDramaCatalog.shared.getEpisodes(dramaId: selectedDrama.id), !episodes.isEmpty {
-            self.allEpisodes = episodes
+    private func resumeItem(_ item: ContinueWatchingItem) {
+        Task {
+            let episodes = (try? await CuratedDramaCatalog.shared.getEpisodes(dramaId: item.drama.id)) ?? []
+            guard !episodes.isEmpty else { return }
+            let idx = episodes.firstIndex(where: { $0.episodeNumber == item.progress.lastEpisodeNumber }) ?? 0
+            let seek = item.progress.isCompleted ? 0.0 : item.progress.playheadSeconds
+            AppNavigationCoordinator.shared.playDrama(item.drama, episodes: episodes, startingAt: idx, initialSeek: seek)
         }
     }
 
-    // MARK: - Genres Section
-    private var allAvailableGenres: [String] {
-        var set = Set<String>(), list: [String] = []
-        for d in allDramas {
-            for g in d.genres where set.insert(g).inserted { list.append(g) }
-        }
-        return list.isEmpty ? featured.genres : list
-    }
-
-    private var genresSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Genres")
-                .font(.headline)
-                .fontWeight(.bold)
-                .foregroundColor(ReelTheme.textPrimary)
-                .padding(.horizontal)
-
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(allAvailableGenres, id: \.self) { genre in
-                        Button(action: { searchText = genre }) {
-                            Text(genre)
-                                .font(.subheadline)
-                                .foregroundColor(ReelTheme.textPrimary)
-                                .padding(.horizontal, 16)
-                                .padding(.vertical, 8)
-                                .background(.ultraThinMaterial)
-                                .clipShape(Capsule())
-                                .overlay(Capsule().strokeBorder(ReelTheme.glassBorder, lineWidth: 0.5))
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .padding(.horizontal)
-            }
+    private func playSearchedEpisode(_ episode: Episode) {
+        Task {
+            guard let drama = try? await CuratedDramaCatalog.shared.getDrama(id: episode.dramaId) else { return }
+            let episodes = (try? await CuratedDramaCatalog.shared.getEpisodes(dramaId: episode.dramaId)) ?? [episode]
+            let idx = episodes.firstIndex(where: { $0.id == episode.id }) ?? max(0, episode.episodeNumber - 1)
+            AppNavigationCoordinator.shared.playDrama(drama, episodes: episodes, startingAt: idx)
         }
     }
 
-    // MARK: - Cast Section
-    private var castSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Cast")
-                .font(.headline).fontWeight(.bold).foregroundColor(ReelTheme.textPrimary)
-                .padding(.horizontal)
-
-            VStack(spacing: 8) {
-                ForEach(featured.cast, id: \.self) { name in
-                    Button(action: {
-                        searchText = name.components(separatedBy: " (").first ?? name
-                    }) {
-                        HStack(spacing: 12) {
-                            Circle().fill(Color.white.opacity(0.08)).frame(width: 36, height: 36)
-                                .overlay(Image(systemName: "person.fill").font(.system(size: 14)).foregroundColor(ReelTheme.sakuraPink))
-                            Text(name).font(.subheadline).foregroundColor(ReelTheme.textPrimary)
-                            Spacer()
-                            Image(systemName: "chevron.right").font(.caption2).foregroundColor(ReelTheme.textTertiary)
-                        }
-                        .padding(.horizontal)
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-        }
+    private func toggleBookmark(for drama: Drama) {
+        _ = try? DramaRepository.shared.toggleBookmark(dramaId: drama.id)
+        Task { await reloadAll() }
     }
 }

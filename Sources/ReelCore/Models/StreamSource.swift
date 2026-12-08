@@ -4,6 +4,12 @@ import Foundation
 public enum StreamFormat: String, Codable, Sendable {
     case hls = "hls"
     case mp4 = "mp4"
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let raw = (try? container.decode(String.self))?.lowercased() ?? "mp4"
+        self = raw == "hls" || raw == "m3u8" ? .hls : .mp4
+    }
 }
 
 /// Video quality profile for an episode stream.
@@ -12,6 +18,17 @@ public enum StreamQuality: String, Codable, Sendable, Comparable {
     case hd720p = "720p"
     case fhd1080p = "1080p"
     case auto = "auto"
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let raw = (try? container.decode(String.self))?.lowercased() ?? "auto"
+        switch raw {
+        case "480p", "sd480p": self = .sd480p
+        case "720p", "hd720p": self = .hd720p
+        case "1080p", "fhd1080p": self = .fhd1080p
+        default: self = .auto
+        }
+    }
 
     private var sortOrder: Int {
         switch self {

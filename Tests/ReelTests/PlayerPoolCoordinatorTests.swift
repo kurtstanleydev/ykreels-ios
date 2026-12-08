@@ -1,7 +1,6 @@
 import XCTest
 @testable import ReelCore
 @testable import ReelPlayer
-@testable import ReelEngine
 
 @MainActor
 final class PlayerPoolCoordinatorTests: XCTestCase {
@@ -11,7 +10,24 @@ final class PlayerPoolCoordinatorTests: XCTestCase {
     override func setUp() async throws {
         try await super.setUp()
         coordinator = PlayerPoolCoordinator()
-        sampleEpisodes = WrongMatchRightCrushData.episodes
+        sampleEpisodes = (1...5).map { number in
+            Episode(
+                id: "test-ep-\(number)",
+                dramaId: "test-drama",
+                episodeNumber: number,
+                title: "Episode \(number)",
+                durationSeconds: 90.0 + Double(number * 5),
+                streamSources: [
+                    StreamSource(
+                        id: "src-\(number)",
+                        url: URL(string: "https://example.com/streams/ep\(number).mp4")!,
+                        format: .mp4,
+                        quality: .fhd1080p,
+                        isDefault: true
+                    )
+                ]
+            )
+        }
     }
 
     override func tearDown() async throws {
@@ -28,6 +44,7 @@ final class PlayerPoolCoordinatorTests: XCTestCase {
         XCTAssertEqual(coordinator.currentEpisode?.episodeNumber, 1)
         XCTAssertNotNil(coordinator.activePlayer)
         XCTAssertTrue(coordinator.isPlaying)
+        XCTAssertNil(coordinator.playbackError)
     }
 
     func testAdvanceAndRewindEpisodes() {
@@ -46,18 +63,122 @@ final class PlayerPoolCoordinatorTests: XCTestCase {
 
     func testBoundaryConditions() {
         coordinator.loadEpisodes(sampleEpisodes, startingAt: 0)
-        // Cannot rewind before index 0
         coordinator.returnToPreviousEpisode()
         XCTAssertEqual(coordinator.currentEpisode?.episodeNumber, 1)
+        XCTAssertFalse(coordinator.hasPreviousEpisode)
 
-        // Advance to last episode
         let lastIndex = sampleEpisodes.count - 1
         coordinator.loadEpisodes(sampleEpisodes, startingAt: lastIndex)
         XCTAssertEqual(coordinator.currentEpisode?.episodeNumber, sampleEpisodes.count)
+        XCTAssertFalse(coordinator.hasNextEpisode)
 
-        // Cannot advance past last episode
+        // Advancing past the final episode must pause cleanly without overflowing index
         coordinator.advanceToNextEpisode()
         XCTAssertEqual(coordinator.currentEpisode?.episodeNumber, sampleEpisodes.count)
+        XCTAssertFalse(coordinator.isPlaying)
+    }
+
+    func testCyclePlaybackRateAndResumePreservesSpeed() {
+        coordinator.loadEpisodes(sampleEpisodes, startingAt: 0)
+        XCTAssertEqual(coordinator.playbackRate, 1.0)
+
+        coordinator.cyclePlaybackRate()
+        XCTAssertEqual(coordinator.playbackRate, 1.25)
+
+        coordinator.cyclePlaybackRate()
+        XCTAssertEqual(coordinator.playbackRate, 1.5)
+
+        coordinator.cyclePlaybackRate()
+        XCTAssertEqual(coordinator.playbackRate, 2.0)
+
+        coordinator.pause()
+        XCTAssertFalse(coordinator.isPlaying)
+        coordinator.resume()
+        XCTAssertTrue(coordinator.isPlaying)
+        XCTAssertEqual(coordinator.playbackRate, 2.0)
+
+        coordinator.cyclePlaybackRate()
+        XCTAssertEqual(coordinator.playbackRate, 1.0)
+    }
+
+    func testToggleMutePropagatesAcrossPoolTransitions() {
+        coordinator.loadEpisodes(sampleEpisodes, startingAt: 0)
+        XCTAssertFalse(coordinator.isMuted)
+        XCTAssertEqual(coordinator.activePlayer?.isMuted, false)
+
+        coordinator.toggleMute()
+        XCTAssertTrue(coordinator.isMuted)
+        XCTAssertEqual(coordinator.activePlayer?.isMuted, true)
+
+        coordinator.advanceToNextEpisode()
+        XCTAssertTrue(coordinator.isMuted)
+        XCTAssertEqual(coordinator.activePlayer?.isMuted, true)
+
+        coordinator.toggleMute()
+        XCTAssertFalse(coordinator.isMuted)
+        XCTAssertEqual(coordinator.activePlayer?.isMuted, false)
+    }
+
+    func testPlaybackErrorOnMissingStreamAndRetryCurrentEpisode() {
+        let brokenEpisode = Episode(
+            id: "broken-ep-1",
+            dramaId: "broken-drama",
+            episodeNumber: 1,
+            title: "No Stream Episode",
+            durationSeconds: 90.0,
+            streamSources: []
+        )
+
+        coordinator.loadEpisodes([brokenEpisode], startingAt: 0)
+        XCTAssertNotNil(coordinator.playbackError)
+        XCTAssertFalse(coordinator.isPlaying)
+        XCTAssertFalse(coordinator.isBuffering)
+        XCTAssertNil(coordinator.activePlayer)
+
+        // Load valid episodes and verify retry replaces the active player cleanly
+        coordinator.loadEpisodes(sampleEpisodes, startingAt: 1)
+        XCTAssertNil(coordinator.playbackError)
+        let originalPlayer = coordinator.activePlayer
+        XCTAssertNotNil(originalPlayer)
+
+        coordinator.seek(to: 25.0)
+        XCTAssertEqual(coordinator.currentPlayhead, 25.0)
+
+        coordinator.retryCurrentEpisode()
+        XCTAssertNil(coordinator.playbackError)
+        XCTAssertTrue(coordinator.isPlaying)
+        XCTAssertEqual(coordinator.currentPlayhead, 0.0)
+        XCTAssertNotNil(coordinator.activePlayer)
+        XCTAssertFalse(coordinator.activePlayer === originalPlayer, "Retry must instantiate a fresh AVPlayer")
+    }
+
+    func testStrictThreePlayerPoolSlidingWindow() {
+        coordinator.loadEpisodes(sampleEpisodes, startingAt: 0)
+        var seenPlayers: [ObjectIdentifier] = []
+
+        for expectedIndex in 0..<sampleEpisodes.count {
+            XCTAssertEqual(coordinator.currentEpisodeIndex, expectedIndex)
+            guard let player = coordinator.activePlayer else {
+                XCTFail("Expected activePlayer at index \(expectedIndex)")
+                return
+            }
+            seenPlayers.append(ObjectIdentifier(player))
+            if expectedIndex + 1 < sampleEpisodes.count {
+                coordinator.advanceToNextEpisode()
+            }
+        }
+
+        // Verify adjacent previous player is reused on immediate rewind (warm 3-player window)
+        let prevExpectedPlayer = coordinator.activePlayer
+        coordinator.returnToPreviousEpisode()
+        XCTAssertEqual(coordinator.currentEpisodeIndex, sampleEpisodes.count - 2)
+        XCTAssertNotNil(coordinator.activePlayer)
+        XCTAssertFalse(coordinator.activePlayer === prevExpectedPlayer)
+
+        // Stepping back forward reuses the warm nextPlayer slot
+        coordinator.advanceToNextEpisode()
+        XCTAssertTrue(coordinator.activePlayer === prevExpectedPlayer)
+        XCTAssertEqual(Set(seenPlayers).count, sampleEpisodes.count)
     }
 
     func testPlaybackRateAndPause() {
@@ -78,6 +199,7 @@ final class PlayerPoolCoordinatorTests: XCTestCase {
 
         coordinator.cleanupAllPlayers()
         XCTAssertNil(coordinator.activePlayer)
+        XCTAssertNil(coordinator.playbackError)
     }
 
     func testInitialSeek() {

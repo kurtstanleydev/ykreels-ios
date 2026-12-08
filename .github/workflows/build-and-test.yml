@@ -48,6 +48,30 @@ jobs:
         zip -r -y ../../../../build_output/YKReels.ipa Payload
         cd ../../../..
 
+    - name: Verify iOS Bundle Integrity (Fullscreen & Compiled Assets)
+      run: |
+        APP_PATH="derived_data_device/Build/Products/Release-iphoneos/YKReels.app"
+        PLIST_PATH="$APP_PATH/Info.plist"
+        ASSETS_CAR="$APP_PATH/Assets.car"
+
+        test -d "$APP_PATH" || { echo "ERROR: Missing $APP_PATH"; exit 1; }
+        test -f "$PLIST_PATH" || { echo "ERROR: Missing $PLIST_PATH"; exit 1; }
+
+        echo "=== Compiled Info.plist ==="
+        plutil -p "$PLIST_PATH"
+        plutil -p "$PLIST_PATH" | grep -q "UILaunchScreen" || {
+          echo "ERROR: Compiled Info.plist is missing UILaunchScreen"
+          exit 1
+        }
+        echo "PASS: UILaunchScreen present in compiled Info.plist"
+
+        test -s "$ASSETS_CAR" || {
+          echo "ERROR: $ASSETS_CAR is missing or empty"
+          exit 1
+        }
+        ASSETS_SIZE=$(wc -c < "$ASSETS_CAR" | tr -d ' ')
+        echo "PASS: Assets.car exists and is non-empty (${ASSETS_SIZE} bytes)"
+
     - name: Upload Sideload IPA (For Sideloadly & AltStore)
       uses: actions/upload-artifact@v4
       with:

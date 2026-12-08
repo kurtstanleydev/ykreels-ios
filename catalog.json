@@ -1,522 +1,157 @@
 {
-  "version": 3,
-  "updatedAt": "2026-10-31T04:27:49Z",
-  "featuredDramaId": "taming-my-bullies",
+  "version": 4,
+  "updatedAt": "2026-12-08T17:48:17Z",
+  "featuredDramaId": "married-a-ceo-reclaimed-legacy",
   "items": [
     {
       "drama": {
-        "id": "taming-my-bullies",
-        "title": "Taming My Bullies",
-        "synopsis": "Forced to transfer to an elite academy, Emma finds herself targeted by the school's notorious hockey crew—until team captain Rowan develops an obsessive, protective fixation on her.",
-        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/taming-my-bullies.jpg",
-        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/taming-my-bullies.jpg",
+        "id": "married-a-ceo-reclaimed-legacy",
+        "title": "Married a CEO, Reclaimed My Legacy",
+        "synopsis": "Dumped by her scheming ex and cut off from her family's estate, Vivian enters a high-stakes alliance with billionaire CEO Derek Norrington to expose the betrayal and reclaim her rightful fortune.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/married-a-ceo-reclaimed-legacy.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/married-a-ceo-reclaimed-legacy.jpg",
         "genres": [
-          "Romance",
-          "High School",
-          "Enemies to Lovers"
-        ],
-        "tags": [
-          "Bad Boy",
-          "Campus",
-          "Protective"
-        ],
-        "totalEpisodes": 7,
-        "releaseYear": 2024,
-        "cast": [
-          "Emma (Transfer Student)",
-          "Rowan (Hockey Captain)",
-          "Cam (Rival Center)"
-        ],
-        "isBookmarked": false,
-        "createdAt": "2026-10-31T04:27:49Z",
-        "updatedAt": "2026-10-31T04:27:49Z"
-      },
-      "episodes": [
-        {
-          "id": "ep-taming-my-bullies-01",
-          "dramaId": "taming-my-bullies",
-          "episodeNumber": 1,
-          "title": "Emma Meets Rowan",
-          "synopsis": "First day on campus takes a wild turn when Emma walks right into the hockey captain's locker room.",
-          "durationSeconds": 15.033,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/taming-my-bullies.jpg",
-          "streamSources": [
-            {
-              "id": "ep-taming-my-bullies-01-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260611T095109Z/039_7649130461813361933_1080x1920_We%20clearly%20have%20too%20much%20content%20from%20this%20shoot%20%40itscamsworld%20%23tamingmybullies.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-taming-my-bullies-02",
-          "dramaId": "taming-my-bullies",
-          "episodeNumber": 2,
-          "title": "Rowan's Love Languages",
-          "synopsis": "Rowan makes it clear to the entire school that anyone targeting Emma answers to him.",
-          "durationSeconds": 19.467,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/taming-my-bullies.jpg",
-          "streamSources": [
-            {
-              "id": "ep-taming-my-bullies-02-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260611T085021Z/032_7645030881219988750_720x1280_%F0%9F%8E%AC%20Taming%20My%20Bullies%202%20Rowan%E2%80%99s%20love%20languages%20%F0%9F%92%97%20%23ReelShort%20%23TamingMyBulli.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-taming-my-bullies-03",
-          "dramaId": "taming-my-bullies",
-          "episodeNumber": 3,
-          "title": "The Secret Shoot",
-          "synopsis": "Caught together after hours, Rowan gives Emma an ultimatum she cannot refuse.",
-          "durationSeconds": 23.833,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/taming-my-bullies.jpg",
-          "streamSources": [
-            {
-              "id": "ep-taming-my-bullies-03-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260611T085021Z/038_7639812757163920653_720x1280_%F0%9F%8E%AC%20Taming%20My%20Bullies%20We%20miss%20you%20too%21%20See%20you%20soon%E2%99%A5%EF%B8%8F%20%23ReelShort%20%23TamingMyB.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-taming-my-bullies-04",
-          "dramaId": "taming-my-bullies",
-          "episodeNumber": 4,
-          "title": "Tennis Lessons with Emma",
-          "synopsis": "Rowan crashes Emma's tennis session, challenging her to an intense bet.",
-          "durationSeconds": 28.233,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/taming-my-bullies.jpg",
-          "streamSources": [
-            {
-              "id": "ep-taming-my-bullies-04-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260611T165926Z/116_7649527600523578637_720x1280_%F0%9F%8E%AC%20Taming%20My%20Bullies%203%20%F0%9F%8E%BE%20I%27d%20like%20to%20sign%20up%20for%20Emma%27s%20tennis%20lessons%20%23Ree.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-taming-my-bullies-05",
-          "dramaId": "taming-my-bullies",
-          "episodeNumber": 5,
-          "title": "Reel Love Truth",
-          "synopsis": "The truth about Rowan's protective instincts comes to light at the ice rink.",
-          "durationSeconds": 14.0,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/taming-my-bullies.jpg",
-          "streamSources": [
-            {
-              "id": "ep-taming-my-bullies-05-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/1648_7649518900253560078_720x1280_%F0%9F%8E%AC%20Taming%20My%20Bullies%203%20wait...%20I%20didn%27t%20know%20this%20counted%20as%20Reel%20Love%20%F0%9F%98%AD%20%23R.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-taming-my-bullies-06",
-          "dramaId": "taming-my-bullies",
-          "episodeNumber": 6,
-          "title": "The Rivalry Escalates",
-          "synopsis": "A confrontation in the hallway forces Rowan to publicly claim Emma as his.",
-          "durationSeconds": 69.25,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/taming-my-bullies.jpg",
-          "streamSources": [
-            {
-              "id": "ep-taming-my-bullies-06-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/1171_7642983397425564941_720x1280_Full%20Ep%20in%20Bio%21%20Watch%20the%20minidrama%20Taming%20My%20Bullies%202%20for%20FREE.%20%F0%9F%8D%BFFind%20out%20w.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-taming-my-bullies-07",
-          "dramaId": "taming-my-bullies",
-          "episodeNumber": 7,
-          "title": "High School Queen Feature",
-          "synopsis": "Full uncut 48-minute campus drama showdown between Emma, Rowan, and the rival squad.",
-          "durationSeconds": 2902.5,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/taming-my-bullies.jpg",
-          "streamSources": [
-            {
-              "id": "ep-taming-my-bullies-07-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/2203_7640947370015853855_576x1254_knocked%20out%20by%20the%20high%20school%20queen%20%23fyp%20%23reelshort%20%23verticalmovies%20%23shorts%20%23dr.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        }
-      ]
-    },
-    {
-      "drama": {
-        "id": "contract-marriage-tycoon",
-        "title": "Contract Marriage With the Arms Tycoon",
-        "synopsis": "To settle her family's crushing debts, Emily enters a strict 2-year contract marriage with reclusive global arms tycoon Edward Hoffman—unaware that she is the childhood girl he spent a decade seeking.",
-        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/contract-marriage-tycoon.jpg",
-        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/contract-marriage-tycoon.jpg",
-        "genres": [
+          "AI Drama",
           "Billionaire",
-          "Contract Marriage",
-          "CEO Romance"
+          "Revenge"
         ],
         "tags": [
-          "Fake Marriage",
-          "Secret Identity",
-          "Enemies to Lovers"
+          "CEO Romance",
+          "Heiress",
+          "Legacy"
         ],
-        "totalEpisodes": 7,
-        "releaseYear": 2024,
+        "totalEpisodes": 6,
+        "releaseYear": 2026,
         "cast": [
-          "Emily (Contract Bride)",
-          "Edward Hoffman (Arms Tycoon)",
-          "Grandma Hoffman"
-        ],
-        "isBookmarked": false,
-        "createdAt": "2026-10-31T04:27:49Z",
-        "updatedAt": "2026-10-31T04:27:49Z"
-      },
-      "episodes": [
-        {
-          "id": "ep-contract-marriage-tycoon-01",
-          "dramaId": "contract-marriage-tycoon",
-          "episodeNumber": 1,
-          "title": "The Contract Proposal",
-          "synopsis": "Edward Hoffman offers Emily a 2-year marriage contract with life-altering terms.",
-          "durationSeconds": 100.9,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/contract-marriage-tycoon.jpg",
-          "streamSources": [
-            {
-              "id": "ep-contract-marriage-tycoon-01-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260610T154911Z/011_7626295115027401997_720x1280_Contract%20Marriage%20With%20the%20Arms%20Tycoon-%20Link%20in%20bio%20-%20Search%20%26%20Watch%20All%20Series.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-contract-marriage-tycoon-02",
-          "dramaId": "contract-marriage-tycoon",
-          "episodeNumber": 2,
-          "title": "Arrival at the Fiancé's Family",
-          "synopsis": "Emily arrives at the grand Hoffman estate and faces skeptical high-society in-laws.",
-          "durationSeconds": 71.44,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/contract-marriage-tycoon.jpg",
-          "streamSources": [
-            {
-              "id": "ep-contract-marriage-tycoon-02-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260610T154911Z/006_7647902598808227103_720x1280_Ep%202_Episode%202_%20The%20girl%20arrives%20at%20the%20fianc%C3%A9%27s%20family%20and%20is%20met%20with%20doubts.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-contract-marriage-tycoon-03",
-          "dramaId": "contract-marriage-tycoon",
-          "episodeNumber": 3,
-          "title": "Grandma's 2-Year Contract",
-          "synopsis": "Grandma Hoffman's deathbed wish locks the contract into irrevocable stone.",
-          "durationSeconds": 46.6,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/contract-marriage-tycoon.jpg",
-          "streamSources": [
-            {
-              "id": "ep-contract-marriage-tycoon-03-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260610T154911Z/016_7649585478529797407_720x1280_Ep%203_Episode%203_%20Grandma%E2%80%99s%20deathbed%20wish%20forces%20Emily%20into%20a%202-year%20contract%20wi.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-contract-marriage-tycoon-04",
-          "dramaId": "contract-marriage-tycoon",
-          "episodeNumber": 4,
-          "title": "Bella Encounters Edward",
-          "synopsis": "A chance rooftop encounter reveals Edward's hidden vulnerability.",
-          "durationSeconds": 138.32,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/contract-marriage-tycoon.jpg",
-          "streamSources": [
-            {
-              "id": "ep-contract-marriage-tycoon-04-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260610T154911Z/013_7649022892008590623_720x1280_Ep%203_Part%203_%20Bella%20encounters%20Edward%20Hoffman%2C%20a%20CEO%20she%20finds%20familiar%20but%20doubt.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-contract-marriage-tycoon-05",
-          "dramaId": "contract-marriage-tycoon",
-          "episodeNumber": 5,
-          "title": "The Secret Heiress & Tycoon",
-          "synopsis": "Emily's real bloodline starts to unravel in front of the city's financial elite.",
-          "durationSeconds": 269.867,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/contract-marriage-tycoon.jpg",
-          "streamSources": [
-            {
-              "id": "ep-contract-marriage-tycoon-05-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260610T154911Z/003_7574305067101130004_576x1274_From%20Contract%20Bride%20to%20CEO_%20The%20Secret%20Heiress%20and%20Her%20Billionaire%20Husband%20Part.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-contract-marriage-tycoon-06",
-          "dramaId": "contract-marriage-tycoon",
-          "episodeNumber": 6,
-          "title": "Contract and Heart",
-          "synopsis": "Fake feelings turn shockingly real during an unexpected company gala.",
-          "durationSeconds": 308.767,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/contract-marriage-tycoon.jpg",
-          "streamSources": [
-            {
-              "id": "ep-contract-marriage-tycoon-06-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260610T154911Z/002_7637812649392164109_720x1280_Part%201%20%F0%9F%92%98Contract%20and%20heart%20%F0%9F%92%A8%20Follow%20me%20for%20the%20next%20part%20%23shortsdrama%20%23plo.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-contract-marriage-tycoon-07",
-          "dramaId": "contract-marriage-tycoon",
-          "episodeNumber": 7,
-          "title": "The Final Vow",
-          "synopsis": "The grand finale: Emily and Edward renew their vows—this time without any contract.",
-          "durationSeconds": 783.267,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/contract-marriage-tycoon.jpg",
-          "streamSources": [
-            {
-              "id": "ep-contract-marriage-tycoon-07-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260610T154911Z/017_7648669635025374482_720x1280_Contract%20Marriage%20Part-94_....%E2%9C%A8.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        }
-      ]
-    },
-    {
-      "drama": {
-        "id": "janitor-rise-of-prime",
-        "title": "The Janitor: Rise of the Prime",
-        "synopsis": "Ethan, the supreme head of the Prime Financial Syndicate, poses as a humble building janitor to root out corruption and teach his materialistic ex-fiancee an unforgettable lesson.",
-        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/janitor-rise-of-prime.jpg",
-        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/janitor-rise-of-prime.jpg",
-        "genres": [
-          "Hidden Billionaire",
-          "Revenge",
-          "Action"
-        ],
-        "tags": [
-          "Undercover",
-          "Tycoon",
-          "Payback"
-        ],
-        "totalEpisodes": 4,
-        "releaseYear": 2024,
-        "cast": [
-          "Ethan (The Prime / Janitor)",
-          "Sarah (Ex-Fiancee)",
-          "Director Vance"
-        ],
-        "isBookmarked": false,
-        "createdAt": "2026-10-31T04:27:49Z",
-        "updatedAt": "2026-10-31T04:27:49Z"
-      },
-      "episodes": [
-        {
-          "id": "ep-janitor-rise-of-prime-01",
-          "dramaId": "janitor-rise-of-prime",
-          "episodeNumber": 1,
-          "title": "The Janitor Billionaire Unveiled",
-          "synopsis": "Dumped for sweeping floors, Ethan watches his ex brag to her new arrogant suitor.",
-          "durationSeconds": 38.633,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/janitor-rise-of-prime.jpg",
-          "streamSources": [
-            {
-              "id": "ep-janitor-rise-of-prime-01-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/1816_7638752526287850765_720x1280_she%E2%80%99s%20not%20choosing%E2%80%A6%20she%E2%80%99s%20buffering.%20%F0%9F%93%BA%20The%20Janitor%20Billionaire%20%26%20His%20Sw.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-janitor-rise-of-prime-02",
-          "dramaId": "janitor-rise-of-prime",
-          "episodeNumber": 2,
-          "title": "The Billionaire Returns",
-          "synopsis": "Ethan enters the boardroom in his uniform as the global board bows in absolute terror.",
-          "durationSeconds": 29.2,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/janitor-rise-of-prime.jpg",
-          "streamSources": [
-            {
-              "id": "ep-janitor-rise-of-prime-02-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/1834_7650402441640561941_720x1280_The%20Janitor%20Billionaire%20%23aigenerated%20%23shorts%20%23shortdrama%20%23.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-janitor-rise-of-prime-03",
-          "dramaId": "janitor-rise-of-prime",
-          "episodeNumber": 3,
-          "title": "The Janitor Strikes Back",
-          "synopsis": "17-minute explosive retaliation: Ethan cancels the multimillion contracts of everyone who crossed him.",
-          "durationSeconds": 1015.533,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/janitor-rise-of-prime.jpg",
-          "streamSources": [
-            {
-              "id": "ep-janitor-rise-of-prime-03-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/1827_7650474560776572190_720x1280_The%20Janitor%20Billionaire%20Strikes%20Back%20is%20now%20on%20the%20NetShort%20APP%21%20Download%20the%20AP.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-janitor-rise-of-prime-04",
-          "dramaId": "janitor-rise-of-prime",
-          "episodeNumber": 4,
-          "title": "Rise of the Prime Master Feature",
-          "synopsis": "The full 60-minute uncut master feature of Ethan reclaiming his global throne.",
-          "durationSeconds": 3583.52,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/janitor-rise-of-prime.jpg",
-          "streamSources": [
-            {
-              "id": "ep-janitor-rise-of-prime-04-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/3169_7650670395942587669_720x1280_The%20Janitor%20%E2%80%93%20Rise%20Of%20The%20Prime%20HD%20Part%201-2%20.%20.%20If%20you%20like%20my%20post%20please%20FOL.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        }
-      ]
-    },
-    {
-      "drama": {
-        "id": "if-wishes-could-kill",
-        "title": "If Wishes Could Kill",
-        "synopsis": "When betrayed heiress Clara survives a staged cliff crash, an ancient family relic grants her lethal premonitions. Returning under a new persona, she dismantles the syndicate that ruined her family.",
-        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/if-wishes-could-kill.jpg",
-        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/if-wishes-could-kill.jpg",
-        "genres": [
-          "Suspense",
-          "Revenge",
-          "Mystery"
-        ],
-        "tags": [
-          "Betrayal",
-          "Premonition",
-          "Heiress"
-        ],
-        "totalEpisodes": 1,
-        "releaseYear": 2024,
-        "cast": [
-          "Clara Vance (Heiress)",
-          "Julian Sterling (Rival Tycoon)",
+          "Vivian Vance",
+          "Derek Norrington",
+          "Claire",
           "Marcus"
         ],
         "isBookmarked": false,
-        "createdAt": "2026-10-31T04:27:49Z",
-        "updatedAt": "2026-10-31T04:27:49Z"
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
       },
       "episodes": [
         {
-          "id": "ep-if-wishes-could-kill-01",
-          "dramaId": "if-wishes-could-kill",
+          "id": "ep-married-a-ceo-reclaimed-legacy-01",
+          "dramaId": "married-a-ceo-reclaimed-legacy",
           "episodeNumber": 1,
-          "title": "Episode 1 Full Master Feature",
-          "synopsis": "Complete 58-minute continuous vertical suspense drama of Clara's miraculous survival and methodical revenge.",
-          "durationSeconds": 3501.433,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/if-wishes-could-kill.jpg",
+          "title": "The Betrayal & The Billionaire Deal",
+          "synopsis": "Cast aside by her gold-digging partner, Vivian makes a fateful pact with a hidden billionaire heir.",
+          "durationSeconds": 1711.27,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/married-a-ceo-reclaimed-legacy.jpg",
           "streamSources": [
             {
-              "id": "ep-if-wishes-could-kill-01-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/4354_7638549215244782868_720x1280_If%20Wishes%20Could%20Kill%20%E2%9C%A8%20Episode%201%20%28Full%20Part%29%20%23ifwishescouldkill%20%23drakor%20%23foryo.mp4",
+              "id": "ep-married-a-ceo-reclaimed-legacy-01-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/605_7647790829561498910_720x1280_Married%20a%20CEO%2C%20Reclaimed%20My%20Legacy%20is%20now%20on%20the%20NetShort%20APP%21%20Download%20the%20APP.mp4",
               "format": "mp4",
-              "quality": "fhd1080p",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-married-a-ceo-reclaimed-legacy-02",
+          "dramaId": "married-a-ceo-reclaimed-legacy",
+          "episodeNumber": 2,
+          "title": "Norrington Steps In",
+          "synopsis": "Derek Norrington intervenes behind the scenes to shield Vivian from a hostile corporate ambush.",
+          "durationSeconds": 469.37,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/married-a-ceo-reclaimed-legacy.jpg",
+          "streamSources": [
+            {
+              "id": "ep-married-a-ceo-reclaimed-legacy-02-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/3599_7647790818069138719_720x1280_Married%20a%20CEO%2C%20Reclaimed%20My%20Legacy%20is%20now%20on%20the%20NetShort%20APP%21%20Download%20the%20APP.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-married-a-ceo-reclaimed-legacy-03",
+          "dramaId": "married-a-ceo-reclaimed-legacy",
+          "episodeNumber": 3,
+          "title": "Episodes 16-20: The Counterattack",
+          "synopsis": "Armed with insider evidence, Vivian turns the boardroom tables on the relatives who stole her birthright.",
+          "durationSeconds": 710.93,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/married-a-ceo-reclaimed-legacy.jpg",
+          "streamSources": [
+            {
+              "id": "ep-married-a-ceo-reclaimed-legacy-03-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/3577_7646103868346027284_720x1280_Episode%2016-20%20_%20Married%20a%20CEO%2C%20Reclaimed%20My%20Legacy.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-married-a-ceo-reclaimed-legacy-04",
+          "dramaId": "married-a-ceo-reclaimed-legacy",
+          "episodeNumber": 4,
+          "title": "Episodes 21-25: The Truth Unraveled",
+          "synopsis": "A secret DNA ledger and a midnight confession shatter the conspiracy around the Norrington merger.",
+          "durationSeconds": 535.57,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/married-a-ceo-reclaimed-legacy.jpg",
+          "streamSources": [
+            {
+              "id": "ep-married-a-ceo-reclaimed-legacy-04-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/1208_7646108079653768468_720x1280_Episode%2021-25%20_%20Married%20a%20CEO%2C%20Reclaimed%20My%20Legacy.%20%E2%9A%A0%EF%B8%8F%20AI%20DRAMA%20_%20FICTIONAL.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-married-a-ceo-reclaimed-legacy-05",
+          "dramaId": "married-a-ceo-reclaimed-legacy",
+          "episodeNumber": 5,
+          "title": "Episode 29: Reclaiming the Throne",
+          "synopsis": "Facing her rivals in public, Vivian unveils her controlling stake in the family conglomerate.",
+          "durationSeconds": 72.24,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/married-a-ceo-reclaimed-legacy.jpg",
+          "streamSources": [
+            {
+              "id": "ep-married-a-ceo-reclaimed-legacy-05-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/4814_7649644382475357453_720x1270_Married%20a%20CEO%2C%20Reclaimed%20My%20Legacy%20E29%20%23drama%20%23tiktokdrama%20%23revenge%20%23tiktokserie.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-married-a-ceo-reclaimed-legacy-06",
+          "dramaId": "married-a-ceo-reclaimed-legacy",
+          "episodeNumber": 6,
+          "title": "The Final Reckoning",
+          "synopsis": "With the legacy restored and her enemies defeated, Vivian and Derek seal their bond for good.",
+          "durationSeconds": 75.56,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/married-a-ceo-reclaimed-legacy.jpg",
+          "streamSources": [
+            {
+              "id": "ep-married-a-ceo-reclaimed-legacy-06-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/228_7646308041498823966_720x1280_Married%20a%20CEO%2C%20Reclaimed%20My%20Legacy%20is%20now%20on%20the%20NetShort%20APP%21%20Download%20the%20APP.mp4",
+              "format": "mp4",
+              "quality": "720p",
               "isDefault": true
             }
           ],
@@ -528,47 +163,163 @@
     },
     {
       "drama": {
-        "id": "second-first-love",
-        "title": "A Second First Love",
-        "synopsis": "High school sweethearts separated by an orchestrated family tragedy meet again eight years later in a cutthroat corporate merger. Both pretend to have moved on, but their old vows refuse to die.",
-        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/second-first-love.jpg",
-        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/second-first-love.jpg",
+        "id": "false-weakling-true-power",
+        "title": "False Weakling, True Power",
+        "synopsis": "Mocked by the royal court as a powerless outcast, a young noble conceals an ancient arcane bloodline. When usurpers strike the crown, he unleashes forbidden magic to crush every rival.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/false-weakling-true-power.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/false-weakling-true-power.jpg",
         "genres": [
-          "Romance",
-          "Second Chance",
-          "Drama"
+          "AI Drama",
+          "Fantasy",
+          "Action"
         ],
         "tags": [
-          "First Love",
-          "CEO",
-          "Merger"
+          "Hidden Power",
+          "Royal Court",
+          "Arcane"
+        ],
+        "totalEpisodes": 4,
+        "releaseYear": 2026,
+        "cast": [
+          "Prince Adrian",
+          "King Aldric",
+          "Lord Vane",
+          "Lady Isolde"
+        ],
+        "isBookmarked": false,
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
+      },
+      "episodes": [
+        {
+          "id": "ep-false-weakling-true-power-01",
+          "dramaId": "false-weakling-true-power",
+          "episodeNumber": 1,
+          "title": "Episodes 1-9: Awakening the Bloodline",
+          "synopsis": "Ridiculed at the royal banquet, the underestimated heir quietly awakens his dormant rune mastery.",
+          "durationSeconds": 1433.05,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/false-weakling-true-power.jpg",
+          "streamSources": [
+            {
+              "id": "ep-false-weakling-true-power-01-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260610T165533Z/064_7643823986236820743_576x1274_False%20Weakling%2C%20True%20Power%20Episode%201%20-%209%20%23newshortdrama%20%23likefollowandshare%20%23tre.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-false-weakling-true-power-02",
+          "dramaId": "false-weakling-true-power",
+          "episodeNumber": 2,
+          "title": "Part 2: Trial Before the Crown",
+          "synopsis": "Forced into a rigged duel before the king, Adrian reveals a glimpse of his true arcane might.",
+          "durationSeconds": 233.97,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/false-weakling-true-power.jpg",
+          "streamSources": [
+            {
+              "id": "ep-false-weakling-true-power-02-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/936_7647867863415393543_720x1280_PART%202%20_%20False%20Weakling%20True%20Power%20%23netshortpopulardrama%20%23aitrend%20%23aishortfilm%20%23.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-false-weakling-true-power-03",
+          "dramaId": "false-weakling-true-power",
+          "episodeNumber": 3,
+          "title": "The Throne Room Confrontation",
+          "synopsis": "Court nobles conspire to strip his title, unaware of the golden sigil rising beneath their feet.",
+          "durationSeconds": 579.39,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/false-weakling-true-power.jpg",
+          "streamSources": [
+            {
+              "id": "ep-false-weakling-true-power-03-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/3122_7643709948576189727_720x1280_False%20Weakling%2C%20True%20Power%20is%20now%20on%20the%20NetShort%20APP%21%20Download%20the%20APP%20now%20to%20p.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-false-weakling-true-power-04",
+          "dramaId": "false-weakling-true-power",
+          "episodeNumber": 4,
+          "title": "Unleashing the Golden Sigil",
+          "synopsis": "Surrounded by royal guards in the arena, the false weakling shatters every illusion of his limits.",
+          "durationSeconds": 307.11,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/false-weakling-true-power.jpg",
+          "streamSources": [
+            {
+              "id": "ep-false-weakling-true-power-04-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/611_7643709964837506334_720x1280_False%20Weakling%2C%20True%20Power%20is%20now%20on%20the%20NetShort%20APP%21%20Download%20the%20APP%20now%20to%20p.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        }
+      ]
+    },
+    {
+      "drama": {
+        "id": "janitor-billionaire-strikes-back",
+        "title": "The Janitor Billionaire Strikes Back",
+        "synopsis": "Disguised in an orange utility jumpsuit to audit his own mining and finance empire, a reclusive billionaire watches his elitist rivals humiliate him—before shutting down their deals in a single phone call.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/janitor-billionaire-strikes-back.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/janitor-billionaire-strikes-back.jpg",
+        "genres": [
+          "AI Drama",
+          "Billionaire",
+          "Revenge"
+        ],
+        "tags": [
+          "Undercover Boss",
+          "Payback",
+          "Tycoon"
         ],
         "totalEpisodes": 3,
-        "releaseYear": 2024,
+        "releaseYear": 2026,
         "cast": [
-          "Elena Moore (Architect)",
-          "Lucas Hayes (Group CEO)",
-          "Vivian"
+          "Ethan Cole",
+          "Victoria",
+          "Director Karno"
         ],
         "isBookmarked": false,
-        "createdAt": "2026-10-31T04:27:49Z",
-        "updatedAt": "2026-10-31T04:27:49Z"
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
       },
       "episodes": [
         {
-          "id": "ep-second-first-love-01",
-          "dramaId": "second-first-love",
+          "id": "ep-janitor-billionaire-strikes-back-01",
+          "dramaId": "janitor-billionaire-strikes-back",
           "episodeNumber": 1,
-          "title": "2 Minutes and 30 Seconds of Heart",
-          "synopsis": "An emotional reunion in the company elevator tests Elena and Lucas to their limits.",
-          "durationSeconds": 150.0,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/second-first-love.jpg",
+          "title": "Part 1: The Undercover Audit",
+          "synopsis": "Pushed around at the corporate tower for wearing a janitor uniform, Ethan quietly closes the Karno mine.",
+          "durationSeconds": 1015.55,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/janitor-billionaire-strikes-back.jpg",
           "streamSources": [
             {
-              "id": "ep-second-first-love-01-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260611T141631Z/058_7638403708568521997_720x1278_2%20minutes%20and%2030%20seconds%20of%20pure%20heart.%20We%20couldn%E2%80%99t%20cut%20a%20single%20word%20because.mp4",
+              "id": "ep-janitor-billionaire-strikes-back-01-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/1827_7650474560776572190_720x1280_The%20Janitor%20Billionaire%20Strikes%20Back%20is%20now%20on%20the%20NetShort%20APP%21%20Download%20the%20AP.mp4",
               "format": "mp4",
-              "quality": "fhd1080p",
+              "quality": "720p",
               "isDefault": true
             }
           ],
@@ -577,19 +328,19 @@
           "downloadState": "notDownloaded"
         },
         {
-          "id": "ep-second-first-love-02",
-          "dramaId": "second-first-love",
+          "id": "ep-janitor-billionaire-strikes-back-02",
+          "dramaId": "janitor-billionaire-strikes-back",
           "episodeNumber": 2,
-          "title": "A Second First Love Part 1",
-          "synopsis": "51-minute full chapter of Elena and Lucas uncovering the secret that tore them apart.",
-          "durationSeconds": 3082.2,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/second-first-love.jpg",
+          "title": "Part 2: Who Is Pathetic Now?",
+          "synopsis": "At the VIP charity auction, Ethan's scornful ex mocks him just before the auctioneer announces the true owner.",
+          "durationSeconds": 611.2,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/janitor-billionaire-strikes-back.jpg",
           "streamSources": [
             {
-              "id": "ep-second-first-love-02-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/3106_7624940643076394247_576x1024_A%20Second%20First%20Love%201%20%23microseries%20%23microdramaepisodes.mp4",
+              "id": "ep-janitor-billionaire-strikes-back-02-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/2046_7650474508641455390_720x1280_The%20Janitor%20Billionaire%20Strikes%20Back%20is%20now%20on%20the%20NetShort%20APP%21%20Download%20the%20AP.mp4",
               "format": "mp4",
-              "quality": "fhd1080p",
+              "quality": "720p",
               "isDefault": true
             }
           ],
@@ -598,19 +349,19 @@
           "downloadState": "notDownloaded"
         },
         {
-          "id": "ep-second-first-love-03",
-          "dramaId": "second-first-love",
+          "id": "ep-janitor-billionaire-strikes-back-03",
+          "dramaId": "janitor-billionaire-strikes-back",
           "episodeNumber": 3,
-          "title": "A Second First Love Part 2",
-          "synopsis": "43-minute dramatic conclusion: Lucas risks his family fortune to win Elena back forever.",
-          "durationSeconds": 2591.833,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/second-first-love.jpg",
+          "title": "Part 3: The Chairman Unveiled",
+          "synopsis": "Stepping out in a tailored suit, Ethan forces every corrupt executive to face the consequences.",
+          "durationSeconds": 270.21,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/janitor-billionaire-strikes-back.jpg",
           "streamSources": [
             {
-              "id": "ep-second-first-love-03-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/3108_7624948103031934216_480x848_A%20Second%20First%20Love%202%20%23microdramaepisodes%20%23microseries.mp4",
+              "id": "ep-janitor-billionaire-strikes-back-03-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/2178_7650474496519949599_720x1280_The%20Janitor%20Billionaire%20Strikes%20Back%20is%20now%20on%20the%20NetShort%20APP%21%20Download%20the%20AP.mp4",
               "format": "mp4",
-              "quality": "fhd1080p",
+              "quality": "720p",
               "isDefault": true
             }
           ],
@@ -622,47 +373,141 @@
     },
     {
       "drama": {
-        "id": "rent-a-cop-billionaire",
-        "title": "They Called Him a Rent-a-Cop",
-        "synopsis": "Mocked as a mere security guard by the arrogant elites of the Grand Metropolitan Club, former Special Forces operative Jack reveals his authority as the supreme commander protecting the city's wealthiest district.",
-        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/rent-a-cop-billionaire.jpg",
-        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/rent-a-cop-billionaire.jpg",
+        "id": "atlantis-rising-tears",
+        "title": "Atlantis Rising for Her Tears",
+        "synopsis": "When a coastal noblewoman defies ruthless dock baron Lord Thorne, her forbidden bond with a mysterious prince of the sunken realm awakens the tide of Atlantis itself.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/atlantis-rising-tears.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/atlantis-rising-tears.jpg",
         "genres": [
-          "Action",
-          "Billionaire",
-          "Undercover"
+          "AI Drama",
+          "Fantasy",
+          "Romance"
         ],
         "tags": [
-          "Security Guard",
-          "Special Forces",
-          "Respect"
+          "Atlantis",
+          "Forbidden Love",
+          "Ocean Realm"
+        ],
+        "totalEpisodes": 3,
+        "releaseYear": 2026,
+        "cast": [
+          "Seraphina",
+          "Prince Caelum",
+          "Lord Thorne"
+        ],
+        "isBookmarked": false,
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
+      },
+      "episodes": [
+        {
+          "id": "ep-atlantis-rising-tears-01",
+          "dramaId": "atlantis-rising-tears",
+          "episodeNumber": 1,
+          "title": "Part 1: The Curse of the Docks",
+          "synopsis": "Lord Thorne tightens his grip on the harbor until Seraphina's tears summon a long-forgotten sea kingdom.",
+          "durationSeconds": 2016.36,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/atlantis-rising-tears.jpg",
+          "streamSources": [
+            {
+              "id": "ep-atlantis-rising-tears-01-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/4369_7651028450014170388_720x1280_Atlantis%20Rising%20for%20her%20Tears%20-%20part%201%20%23tiktokviral%20%23fantasy%20%23aidramastory%20%23Full.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-atlantis-rising-tears-02",
+          "dramaId": "atlantis-rising-tears",
+          "episodeNumber": 2,
+          "title": "Part 2: Tides of Devotion",
+          "synopsis": "Caught between mortal betrayal and royal duty, Prince Caelum risks the wrath of Atlantis to save her.",
+          "durationSeconds": 897.71,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/atlantis-rising-tears.jpg",
+          "streamSources": [
+            {
+              "id": "ep-atlantis-rising-tears-02-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/3534_7650474900464930078_720x1280_Atlantis%20Rising%20for%20Her%20Tears%20is%20now%20on%20the%20NetShort%20APP%21%20Download%20the%20APP%20now%20t.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-atlantis-rising-tears-03",
+          "dramaId": "atlantis-rising-tears",
+          "episodeNumber": 3,
+          "title": "Part 3: The Sea's Reckoning",
+          "synopsis": "A stolen kiss beneath the rising tide seals a vow that will sink Lord Thorne's empire.",
+          "durationSeconds": 73.43,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/atlantis-rising-tears.jpg",
+          "streamSources": [
+            {
+              "id": "ep-atlantis-rising-tears-03-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260611T165926Z/047_7650077590631320863_720x1280_Atlantis%20Rising%20for%20Her%20Tears%20is%20now%20on%20the%20NetShort%20APP%21%20Download%20the%20APP%20now%20t.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        }
+      ]
+    },
+    {
+      "drama": {
+        "id": "beggar-husband-dragon-prince",
+        "title": "My Beggar Husband Is the Dragon Prince",
+        "synopsis": "Forced into a humiliating marriage with a scarred wanderer by her scheming kin, Lady Eleanor stands loyally by him—unaware he is the exiled Dragon Prince returning to reclaim the realm.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/beggar-husband-dragon-prince.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/beggar-husband-dragon-prince.jpg",
+        "genres": [
+          "AI Drama",
+          "Fantasy",
+          "Romance"
+        ],
+        "tags": [
+          "Dragon Prince",
+          "Hidden Identity",
+          "Royal"
         ],
         "totalEpisodes": 2,
-        "releaseYear": 2024,
+        "releaseYear": 2026,
         "cast": [
-          "Jack Carter (Security Commander)",
-          "Melissa (Elite Heiress)",
-          "Gordon"
+          "Lady Eleanor",
+          "Prince Ronan",
+          "Duke Alistair"
         ],
         "isBookmarked": false,
-        "createdAt": "2026-10-31T04:27:49Z",
-        "updatedAt": "2026-10-31T04:27:49Z"
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
       },
       "episodes": [
         {
-          "id": "ep-rent-a-cop-billionaire-01",
-          "dramaId": "rent-a-cop-billionaire",
+          "id": "ep-beggar-husband-dragon-prince-01",
+          "dramaId": "beggar-husband-dragon-prince",
           "episodeNumber": 1,
-          "title": "Just the Maid Secret",
-          "synopsis": "Jack intervenes when an arrogant young heir tries to humiliate the venue staff.",
-          "durationSeconds": 15.042,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/rent-a-cop-billionaire.jpg",
+          "title": "Part 1: The Vow to a Beggar",
+          "synopsis": "Defying her cruel suitors, Eleanor declares she would rather wed a beggar than bow to a tyrant.",
+          "durationSeconds": 1457.19,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/beggar-husband-dragon-prince.jpg",
           "streamSources": [
             {
-              "id": "ep-rent-a-cop-billionaire-01-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/5355_7635433154920107277_720x1280_They%20called%20her%20%E2%80%9Cjust%20the%20maid%E2%80%9D%E2%80%A6%20until%20she%20opened%20the%20room%20nobody%20else%20cou.mp4",
+              "id": "ep-beggar-husband-dragon-prince-01-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/5275_7647843182675315998_720x1280_My%20Beggar%20Husband%20is%20the%20Dragon%20Prince%20is%20now%20on%20the%20NetShort%20APP%21%20Download%20the.mp4",
               "format": "mp4",
-              "quality": "fhd1080p",
+              "quality": "720p",
               "isDefault": true
             }
           ],
@@ -671,19 +516,19 @@
           "downloadState": "notDownloaded"
         },
         {
-          "id": "ep-rent-a-cop-billionaire-02",
-          "dramaId": "rent-a-cop-billionaire",
+          "id": "ep-beggar-husband-dragon-prince-02",
+          "dramaId": "beggar-husband-dragon-prince",
           "episodeNumber": 2,
-          "title": "Rent-a-Cop Master Feature",
-          "synopsis": "56-minute full series cut: Jack takes down the criminal syndicate threatening the entire city.",
-          "durationSeconds": 3380.4,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/rent-a-cop-billionaire.jpg",
+          "title": "Part 2: Return of the Dragon Banner",
+          "synopsis": "When armored soldiers storm the estate, Ronan sheds his disguise and commands the royal legion.",
+          "durationSeconds": 565.99,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/beggar-husband-dragon-prince.jpg",
           "streamSources": [
             {
-              "id": "ep-rent-a-cop-billionaire-02-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/6506_7648513337201888532_576x1024_They%20Called%20Him%20a%20Rent-a-Cop%20Part%202-2%20%282%29%20.%20.%20If%20you%20like%20my%20post%20please%20FOLLOW.mp4",
+              "id": "ep-beggar-husband-dragon-prince-02-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/1232_7647843089725312286_720x1280_My%20Beggar%20Husband%20is%20the%20Dragon%20Prince%20is%20now%20on%20the%20NetShort%20APP%21%20Download%20the.mp4",
               "format": "mp4",
-              "quality": "fhd1080p",
+              "quality": "720p",
               "isDefault": true
             }
           ],
@@ -695,47 +540,339 @@
     },
     {
       "drama": {
-        "id": "dare-me-campus-secrets",
-        "title": "Dare Me: Campus Secrets",
-        "synopsis": "An intense campus drama of cheer rivalries, secret pacts, and forbidden infatuation between team co-captains and an alluring coach who brings danger to their small town.",
-        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/dare-me-campus-secrets.jpg",
-        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/dare-me-campus-secrets.jpg",
+        "id": "loser-ex-husband-great-savior",
+        "title": "The Loser Ex-Husband Is the Great Savior",
+        "synopsis": "Scorned as a lowly kitchen hand and divorced on the spot, a quiet man conceals a world-shattering flame relic. When darkness engulfs the city, the ex-husband becomes its only savior.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/loser-ex-husband-great-savior.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/loser-ex-husband-great-savior.jpg",
         "genres": [
-          "Thriller",
-          "Campus",
-          "Drama"
+          "AI Drama",
+          "Action",
+          "Revenge"
         ],
         "tags": [
-          "High School",
-          "Cheerleader",
-          "Secrets"
+          "Hidden Master",
+          "Supernatural",
+          "Divorce Revenge"
         ],
-        "totalEpisodes": 1,
-        "releaseYear": 2024,
+        "totalEpisodes": 3,
+        "releaseYear": 2026,
         "cast": [
-          "Addy Hanlon (Cheerleader)",
-          "Beth Cassidy (Captain)",
-          "Coach Colette"
+          "Damien",
+          "Selena",
+          "Archon"
         ],
         "isBookmarked": false,
-        "createdAt": "2026-10-31T04:27:49Z",
-        "updatedAt": "2026-10-31T04:27:49Z"
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
       },
       "episodes": [
         {
-          "id": "ep-dare-me-campus-secrets-01",
-          "dramaId": "dare-me-campus-secrets",
+          "id": "ep-loser-ex-husband-great-savior-01",
+          "dramaId": "loser-ex-husband-great-savior",
           "episodeNumber": 1,
-          "title": "Season 1 Full Master Feature",
-          "synopsis": "52-minute full 1080x1920 Full HD continuous feature following the mystery surrounding Coach Colette's arrival.",
-          "durationSeconds": 3125.033,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/dare-me-campus-secrets.jpg",
+          "title": "Episode 1: Beneath the Apron",
+          "synopsis": "Dismissed as worthless by his former in-laws, Damien silently keeps the flame of an ancient order alive.",
+          "durationSeconds": 95.57,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/loser-ex-husband-great-savior.jpg",
           "streamSources": [
             {
-              "id": "ep-dare-me-campus-secrets-01-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260610T165533Z/074_7580832006976572694_1080x1920_Dare%20me%20s1%20episode%201%20full%20episode%20%23dareme%20%23fullepisode%20%23underatedshow%20%23fyp%20%23dont.mp4",
+              "id": "ep-loser-ex-husband-great-savior-01-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/6184_7651603002024873230_720x1280_The%20Loser%20Ex%20Husband%20Is%20the%20Great%20Savior-Find%20the%20series%20in%20my%20bio%20link%20to%20watch.mp4",
               "format": "mp4",
-              "quality": "fhd1080p",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-loser-ex-husband-great-savior-02",
+          "dramaId": "loser-ex-husband-great-savior",
+          "episodeNumber": 2,
+          "title": "Episode 3: The Pillar of Light",
+          "synopsis": "A sky-splitting beam of power descends as Damien answers the call to defend the innocent.",
+          "durationSeconds": 175.7,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/loser-ex-husband-great-savior.jpg",
+          "streamSources": [
+            {
+              "id": "ep-loser-ex-husband-great-savior-02-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/4348_7650960249658133767_720x1280_The%20Loser%20Ex-Husband%20Is%20the%20Great%20Savior%20Episode%203%20%23hiddenexpert%20%23revengeromance.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-loser-ex-husband-great-savior-03",
+          "dramaId": "loser-ex-husband-great-savior",
+          "episodeNumber": 3,
+          "title": "Episode 6: The Great Savior Awakens",
+          "synopsis": "In a blazing hall of gold, his ex-wife witnesses the true power of the man she threw away.",
+          "durationSeconds": 600.89,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/loser-ex-husband-great-savior.jpg",
+          "streamSources": [
+            {
+              "id": "ep-loser-ex-husband-great-savior-03-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/6183_7651702245389503764_720x1280_Episode%206_%20The%20Loser%20Ex-Husband%20Is%20the%20Great%20Savior%20%23reel%20%23reels.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        }
+      ]
+    },
+    {
+      "drama": {
+        "id": "the-second-key",
+        "title": "The Second Key",
+        "synopsis": "Inside a dimly lit apartment where secrets linger behind every locked door, Aaron, Maya, and Nia confront the discovery of a second key that unravels everything they thought they knew.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/the-second-key.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/the-second-key.jpg",
+        "genres": [
+          "AI Drama",
+          "Sci-Fi",
+          "Suspense"
+        ],
+        "tags": [
+          "Original AI Film",
+          "Mystery",
+          "Chamber Thriller"
+        ],
+        "totalEpisodes": 1,
+        "releaseYear": 2026,
+        "cast": [
+          "Aaron",
+          "Maya",
+          "Nia"
+        ],
+        "isBookmarked": false,
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
+      },
+      "episodes": [
+        {
+          "id": "ep-the-second-key-01",
+          "dramaId": "the-second-key",
+          "episodeNumber": 1,
+          "title": "Full AI Short Film",
+          "synopsis": "Complete uncut 5-minute AI-directed vertical thriller following Aaron, Maya, and Nia through one tense night.",
+          "durationSeconds": 314.36,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/the-second-key.jpg",
+          "streamSources": [
+            {
+              "id": "ep-the-second-key-01-pri",
+              "url": "https://huggingface.co/datasets/tungmtp/ai-drama-production-harness-demo-media/resolve/main/films/full_film.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        }
+      ]
+    },
+    {
+      "drama": {
+        "id": "maids-secret-heirs",
+        "title": "The Maid's Secret Heirs Became Royal Heirs",
+        "synopsis": "After a forbidden night with the crown prince leaves a humble palace maid banished to a remote village, she raises secret royal twins whose birthright threatens to overturn the kingdom.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/maids-secret-heirs.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/maids-secret-heirs.jpg",
+        "genres": [
+          "AI Drama",
+          "Historical",
+          "Romance"
+        ],
+        "tags": [
+          "Secret Heirs",
+          "Royalty",
+          "Forbidden Romance"
+        ],
+        "totalEpisodes": 3,
+        "releaseYear": 2026,
+        "cast": [
+          "Clara",
+          "Crown Prince Leo",
+          "Lady Margaux"
+        ],
+        "isBookmarked": false,
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
+      },
+      "episodes": [
+        {
+          "id": "ep-maids-secret-heirs-01",
+          "dramaId": "maids-secret-heirs",
+          "episodeNumber": 1,
+          "title": "Part 1: The Night at the Palace",
+          "synopsis": "A desperate encounter behind palace walls binds Clara's fate to the future king.",
+          "durationSeconds": 166.03,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/maids-secret-heirs.jpg",
+          "streamSources": [
+            {
+              "id": "ep-maids-secret-heirs-01-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/1438_7650451324697349390_720x1280_The%20Maid%E2%80%99s%20Secret%20Heirs%20Became%20Royal%20Heirs%20%F0%9F%8C%9F%20Continue%20the%20story%20here%20%F0%9F%91%89.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-maids-secret-heirs-02",
+          "dramaId": "maids-secret-heirs",
+          "episodeNumber": 2,
+          "title": "Part 2: The Village Midwife's Secret",
+          "synopsis": "Hiding far from court intrigue, Clara calls upon the village's most trusted midwife as royal spies close in.",
+          "durationSeconds": 90.47,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/maids-secret-heirs.jpg",
+          "streamSources": [
+            {
+              "id": "ep-maids-secret-heirs-02-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/1440_7650137793728974093_720x1280_The%20Maid%E2%80%99s%20Secret%20Heirs%20Became%20Royal%20Heirs%20%F0%9F%8C%9F%20Continue%20the%20story%20here%20%F0%9F%91%89.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-maids-secret-heirs-03",
+          "dramaId": "maids-secret-heirs",
+          "episodeNumber": 3,
+          "title": "Part 3: Claiming the Royal Crest",
+          "synopsis": "Years later, the lost heirs return to the capital bearing undeniable proof of their bloodline.",
+          "durationSeconds": 63.53,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/maids-secret-heirs.jpg",
+          "streamSources": [
+            {
+              "id": "ep-maids-secret-heirs-03-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/2548_7650491465306541343_720x1280_The%20Maid%E2%80%99s%20Secret%20Heirs%20Became%20Royal%20Heirs%E3%80%82%20%F0%9F%8C%9F%20Continue%20the%20story%20here.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        }
+      ]
+    },
+    {
+      "drama": {
+        "id": "rejecting-phoenix-taming-dragon",
+        "title": "Rejecting the Phoenix, Taming the Dragon",
+        "synopsis": "Betrayed and scarred by the noble house that treated her as disposable, a resilient young heiress rejects her arranged phoenix match and aligns with the feared Dragon Lord instead.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/rejecting-phoenix-taming-dragon.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/rejecting-phoenix-taming-dragon.jpg",
+        "genres": [
+          "AI Drama",
+          "Fantasy",
+          "Revenge"
+        ],
+        "tags": [
+          "Strong Female Lead",
+          "Dragon Lord",
+          "Redemption"
+        ],
+        "totalEpisodes": 1,
+        "releaseYear": 2026,
+        "cast": [
+          "Aurelia",
+          "The Dragon Lord",
+          "Lord Cassian"
+        ],
+        "isBookmarked": false,
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
+      },
+      "episodes": [
+        {
+          "id": "ep-rejecting-phoenix-taming-dragon-01",
+          "dramaId": "rejecting-phoenix-taming-dragon",
+          "episodeNumber": 1,
+          "title": "Full Uncut Feature",
+          "synopsis": "Complete 28-minute AI fantasy drama charting Aurelia's rise from outcast bride to sovereign queen.",
+          "durationSeconds": 1709.94,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/rejecting-phoenix-taming-dragon.jpg",
+          "streamSources": [
+            {
+              "id": "ep-rejecting-phoenix-taming-dragon-01-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/2097_7636891392324668694_576x1024_full%20%23shortvideo%20rejecting%20the%20phoenix%2C%20taming%20the%20dragon%20%23fyp%20%23viral%20%23aishortvi.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        }
+      ]
+    },
+    {
+      "drama": {
+        "id": "she-came-lucky-little-star",
+        "title": "She Came, Our Lucky Little Star",
+        "synopsis": "Cast out into a harsh world, a gifted little girl with an uncanny aura of good fortune transforms the fate of the struggling family that takes her in.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/she-came-lucky-little-star.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/she-came-lucky-little-star.jpg",
+        "genres": [
+          "AI Drama",
+          "Fantasy",
+          "Family"
+        ],
+        "tags": [
+          "Heartwarming",
+          "Miracle Child",
+          "Full Feature"
+        ],
+        "totalEpisodes": 1,
+        "releaseYear": 2026,
+        "cast": [
+          "Lily",
+          "Oprah",
+          "Grandfather Arthur"
+        ],
+        "isBookmarked": false,
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
+      },
+      "episodes": [
+        {
+          "id": "ep-she-came-lucky-little-star-01",
+          "dramaId": "she-came-lucky-little-star",
+          "episodeNumber": 1,
+          "title": "Part 1: Full Uncut Feature",
+          "synopsis": "Complete 45-minute vertical AI family fantasy drama filled with warmth, miracles, and unexpected triumphs.",
+          "durationSeconds": 2738.26,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/she-came-lucky-little-star.jpg",
+          "streamSources": [
+            {
+              "id": "ep-she-came-lucky-little-star-01-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/5586_7651594971681950996_720x1280_She%20Came%2C%20Our%20Lucky%20Little%20Star%20-%20Part%201%20%23tiktokviral%20%23fantasy%20%23aidramastory%20%23Fu.mp4",
+              "format": "mp4",
+              "quality": "720p",
               "isDefault": true
             }
           ],
@@ -749,87 +886,44 @@
       "drama": {
         "id": "the-dons-darling",
         "title": "The Don's Darling",
-        "synopsis": "Framed and captured in a syndicate blood feud, innocent pianist Sienna is held captive by ruthless Don Matteo—who finds himself willing to burn down his own empire to keep her safe.",
+        "synopsis": "Pulled into the dangerous orbit of the city's most feared syndicate boss, an innocent woman discovers that the ruthless Don will burn down his own empire to keep her safe.",
         "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/the-dons-darling.jpg",
         "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/the-dons-darling.jpg",
         "genres": [
+          "AI Drama",
           "Mafia",
-          "Dark Romance",
-          "Billionaire"
+          "Dark Romance"
         ],
         "tags": [
-          "Captive",
           "Mob Boss",
-          "Obsession"
+          "Obsession",
+          "Stylized AI"
         ],
-        "totalEpisodes": 3,
-        "releaseYear": 2024,
+        "totalEpisodes": 1,
+        "releaseYear": 2026,
         "cast": [
-          "Sienna (Concert Pianist)",
-          "Don Matteo (Syndicate Leader)",
-          "Lucian"
+          "Don Matteo",
+          "Sienna"
         ],
         "isBookmarked": false,
-        "createdAt": "2026-10-31T04:27:49Z",
-        "updatedAt": "2026-10-31T04:27:49Z"
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
       },
       "episodes": [
         {
           "id": "ep-the-dons-darling-01",
           "dramaId": "the-dons-darling",
           "episodeNumber": 1,
-          "title": "Meeting The Don",
-          "synopsis": "Sienna wakes up in Don Matteo's fortified villa, learning the price of her brother's betrayal.",
-          "durationSeconds": 151.267,
+          "title": "Episode 1: Captured by the Don",
+          "synopsis": "Sienna confronts Don Matteo in his fortified villa and realizes escape is no longer simple.",
+          "durationSeconds": 151.28,
           "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/the-dons-darling.jpg",
           "streamSources": [
             {
-              "id": "ep-the-dons-darling-01-fhd",
+              "id": "ep-the-dons-darling-01-pri",
               "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260610T165533Z/035_7624042124400512264_576x1018_Ep.1%20The%20Don%27s%20Darling%20Disclaimer_%20No%20copyright%20infringement%20intended%20%23thedonsda.mp4",
               "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-the-dons-darling-02",
-          "dramaId": "the-dons-darling",
-          "episodeNumber": 2,
-          "title": "The Syndicate Vow",
-          "synopsis": "Don Matteo makes a vow before the five crime families: anyone who touches Sienna dies.",
-          "durationSeconds": 114.867,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/the-dons-darling.jpg",
-          "streamSources": [
-            {
-              "id": "ep-the-dons-darling-02-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/5883_7621144029413084438_720x1280_The%20Don%27s%20Darling%20EP10%20%F0%9F%8C%9F%20Continue%20the%20story%20here%20%F0%9F%91%89%F0%9F%8F%BB%20%F0%9F%93%B2Click%20the%20link.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-the-dons-darling-03",
-          "dramaId": "the-dons-darling",
-          "episodeNumber": 3,
-          "title": "The Billionaire Don's Secret Boss",
-          "synopsis": "Sienna reveals her own leverage, turning the power dynamics completely upside down.",
-          "durationSeconds": 362.185,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/the-dons-darling.jpg",
-          "streamSources": [
-            {
-              "id": "ep-the-dons-darling-03-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/4496_7636430008856087816_576x1280_The%20Billionaire%20Don%27s%20Secret%20Boss%20ending%20part%20please%20follow%20like%20share%20comment%20n.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
+              "quality": "720p",
               "isDefault": true
             }
           ],
@@ -841,47 +935,47 @@
     },
     {
       "drama": {
-        "id": "no-more-secretary",
-        "title": "No More Secretary, No More Secret Lover",
-        "synopsis": "After three years of secret loyalty to arrogant CEO Sean, top secretary Chloe resigns on the spot when his scheming ex returns—only to launch her own rival firm and steal his biggest clients.",
-        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/no-more-secretary.jpg",
-        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/no-more-secretary.jpg",
+        "id": "roommate-benefits",
+        "title": "Roommate Benefits",
+        "synopsis": "Tired of her wealthy father's controlling matchmaking schemes, a sharp-witted college student moves in with a handsome stranger—setting off a chaotic campus romance full of secrets.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/roommate-benefits.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/roommate-benefits.jpg",
         "genres": [
-          "Workplace",
-          "Revenge",
-          "Romance"
+          "Romance",
+          "College",
+          "Comedy"
         ],
         "tags": [
-          "Boss & Secretary",
-          "Glow Up",
-          "Rival"
+          "Roommates",
+          "Campus",
+          "Enemies to Lovers"
         ],
-        "totalEpisodes": 3,
-        "releaseYear": 2024,
+        "totalEpisodes": 5,
+        "releaseYear": 2025,
         "cast": [
-          "Chloe (Top Secretary / CEO)",
-          "Sean (Group Chairman)",
-          "Isabella"
+          "Chloe",
+          "Mason",
+          "Professor Hale"
         ],
         "isBookmarked": false,
-        "createdAt": "2026-10-31T04:27:49Z",
-        "updatedAt": "2026-10-31T04:27:49Z"
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
       },
       "episodes": [
         {
-          "id": "ep-no-more-secretary-01",
-          "dramaId": "no-more-secretary",
+          "id": "ep-roommate-benefits-01",
+          "dramaId": "roommate-benefits",
           "episodeNumber": 1,
-          "title": "Resignation and Retaliation",
-          "synopsis": "Chloe slams her resignation letter on Sean's mahogany desk before the board meeting.",
-          "durationSeconds": 34.433,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/no-more-secretary.jpg",
+          "title": "Episode 1: The Roommate Clause",
+          "synopsis": "Fed up with her dad's setup dates, Chloe signs an unexpected lease with her campus nemesis.",
+          "durationSeconds": 102.54,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/roommate-benefits.jpg",
           "streamSources": [
             {
-              "id": "ep-no-more-secretary-01-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260610T165533Z/048_7649597103739538719_720x1280_No%20More%20Secretary%2C%20No%20More%20Secret%20Lover%2005%20%23dramabox%20%23drama%20%23shortsdrama%20%23shortf.mp4",
+              "id": "ep-roommate-benefits-01-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/2006_7649991363315928351_720x1280_Click%20the%20homepage%20link%20to%20watch%20the%20full%20episodes%2C%20title%E3%80%8ARoommate%20Benefits_%20T.mp4",
               "format": "mp4",
-              "quality": "fhd1080p",
+              "quality": "720p",
               "isDefault": true
             }
           ],
@@ -890,19 +984,19 @@
           "downloadState": "notDownloaded"
         },
         {
-          "id": "ep-no-more-secretary-02",
-          "dramaId": "no-more-secretary",
+          "id": "ep-roommate-benefits-02",
+          "dramaId": "roommate-benefits",
           "episodeNumber": 2,
-          "title": "The New Boss",
-          "synopsis": "Sean realizes Chloe's value when his new business pitch fails without her preparation.",
-          "durationSeconds": 44.3,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/no-more-secretary.jpg",
+          "title": "Episode 2: Too Close for Comfort",
+          "synopsis": "Late-night study sessions turn electric when Mason discovers Chloe's secret double life.",
+          "durationSeconds": 114.01,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/roommate-benefits.jpg",
           "streamSources": [
             {
-              "id": "ep-no-more-secretary-02-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260610T165533Z/050_7649599049624030495_720x1280_No%20More%20Secretary%2C%20No%20More%20Secret%20Lover%2006%20%23dramabox%20%23drama%20%23shortsdrama%20%23shortf.mp4",
+              "id": "ep-roommate-benefits-02-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/2007_7649991788828101919_720x1280_Click%20the%20homepage%20link%20to%20watch%20the%20full%20episodes%2C%20title%E3%80%8ARoommate%20Benefits_%20T.mp4",
               "format": "mp4",
-              "quality": "fhd1080p",
+              "quality": "720p",
               "isDefault": true
             }
           ],
@@ -911,19 +1005,61 @@
           "downloadState": "notDownloaded"
         },
         {
-          "id": "ep-no-more-secretary-03",
-          "dramaId": "no-more-secretary",
+          "id": "ep-roommate-benefits-03",
+          "dramaId": "roommate-benefits",
           "episodeNumber": 3,
-          "title": "Secret Maid to President",
-          "synopsis": "Chloe appears at the international summit as the newly appointed venture president.",
-          "durationSeconds": 120.875,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/no-more-secretary.jpg",
+          "title": "Episode 3: Sick of My Dad's Guys",
+          "synopsis": "Trapped in the backseat before a formal dinner, Chloe hatches a bold plan to foil her father.",
+          "durationSeconds": 79.09,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/roommate-benefits.jpg",
           "streamSources": [
             {
-              "id": "ep-no-more-secretary-03-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260611T120351Z/088_7616205100624760080_720x1280_Student%20president%20by%20day%2C%20his%20secret%20maid%20by%20night%E2%80%94now%20he%27s%20demanding%20more%20tha.mp4",
+              "id": "ep-roommate-benefits-03-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/2008_7649991914585935134_720x1280_Click%20the%20homepage%20link%20to%20watch%20the%20full%20episodes%2C%20title%E3%80%8ARoommate%20Benefits_%20T.mp4",
               "format": "mp4",
-              "quality": "fhd1080p",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-roommate-benefits-04",
+          "dramaId": "roommate-benefits",
+          "episodeNumber": 4,
+          "title": "Episode 4: Campus Rumors",
+          "synopsis": "A leaked photo sends the entire university buzzing, forcing the roommates to fake a romance.",
+          "durationSeconds": 159.27,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/roommate-benefits.jpg",
+          "streamSources": [
+            {
+              "id": "ep-roommate-benefits-04-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/2010_7649991054480936222_720x1280_Click%20the%20homepage%20link%20to%20watch%20the%20full%20episodes%2C%20title%E3%80%8ARoommate%20Benefits_%20T.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-roommate-benefits-05",
+          "dramaId": "roommate-benefits",
+          "episodeNumber": 5,
+          "title": "Episode 5: No More Pretending",
+          "synopsis": "After a dramatic parking-lot rescue, Mason admits their arrangement stopped being fake weeks ago.",
+          "durationSeconds": 107.55,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/roommate-benefits.jpg",
+          "streamSources": [
+            {
+              "id": "ep-roommate-benefits-05-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/2011_7649995052810325279_720x1280_Click%20the%20homepage%20link%20to%20watch%20the%20full%20episodes%2C%20title%E3%80%8ARoommate%20Benefits_%20T.mp4",
+              "format": "mp4",
+              "quality": "720p",
               "isDefault": true
             }
           ],
@@ -935,99 +1071,559 @@
     },
     {
       "drama": {
-        "id": "reborn-rookie",
-        "title": "Reborn Rookie: Unstoppable",
-        "synopsis": "Betrayed by his partners and pushed off a rooftop, investment banker Jason awakens 10 years earlier on his first day as a junior analyst. Armed with complete knowledge of market crashes, he builds an unbeatable empire.",
-        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/reborn-rookie.jpg",
-        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/reborn-rookie.jpg",
+        "id": "you-fired-a-tech-genius",
+        "title": "You Fired a Tech Genius",
+        "synopsis": "Unfairly fired by an arrogant startup executive who stole his flagship algorithm, quiet engineer Erik deploys his unmatched cybersecurity skills to build a rival empire and watch his old boss crumble.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/you-fired-a-tech-genius.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/you-fired-a-tech-genius.jpg",
         "genres": [
-          "Rebirth",
-          "Urban Tycoon",
+          "Billionaire",
+          "Tech",
           "Revenge"
         ],
         "tags": [
-          "Time Travel",
-          "Wall Street",
-          "Dominance"
+          "Silicon Valley",
+          "Hacker",
+          "Payback"
         ],
-        "totalEpisodes": 1,
-        "releaseYear": 2024,
+        "totalEpisodes": 4,
+        "releaseYear": 2025,
         "cast": [
-          "Jason (Analyst / Future Tycoon)",
-          "Elena (Tech Founder)",
+          "Erik",
+          "Sophia",
+          "VP Grant"
+        ],
+        "isBookmarked": false,
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
+      },
+      "episodes": [
+        {
+          "id": "ep-you-fired-a-tech-genius-01",
+          "dramaId": "you-fired-a-tech-genius",
+          "episodeNumber": 1,
+          "title": "Part 1: Terminated on the Spot",
+          "synopsis": "Erik is humiliated and escorted out of the company he secretly kept running for years.",
+          "durationSeconds": 259.0,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/you-fired-a-tech-genius.jpg",
+          "streamSources": [
+            {
+              "id": "ep-you-fired-a-tech-genius-01-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/2931_7467430228386778376_576x906_You%20Fired%20a%20Tech%20Genius%20Part%201%20%23reelshort%20%23reeldrama%20%23youfiredatechgenius.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-you-fired-a-tech-genius-02",
+          "dramaId": "you-fired-a-tech-genius",
+          "episodeNumber": 2,
+          "title": "Part 8: Rising the Ranks",
+          "synopsis": "While his former company's servers implode, Erik's new venture attracts billion-dollar investors.",
+          "durationSeconds": 302.33,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/you-fired-a-tech-genius.jpg",
+          "streamSources": [
+            {
+              "id": "ep-you-fired-a-tech-genius-02-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/5096_7467897161859042568_576x1024_You%20Fired%20A%20Tech%20Genius%20Part%208%20%23drama%20%23dramatiktok%20%23youfiredatechgenius%20%23fyp%20%23fo.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-you-fired-a-tech-genius-03",
+          "dramaId": "you-fired-a-tech-genius",
+          "episodeNumber": 3,
+          "title": "Part 10: The Botnet Swarm",
+          "synopsis": "A coordinated cyberattack exposes who truly wrote the core code behind the billion-dollar launch.",
+          "durationSeconds": 230.7,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/you-fired-a-tech-genius.jpg",
+          "streamSources": [
+            {
+              "id": "ep-you-fired-a-tech-genius-03-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/5092_7467903317914438919_576x1024_You%20Fired%20A%20Tech%20Genius%20Part%2010%20%23drama%20%23dramatiktok%20%23youfiredatechgenius%20%23fyp%20%23f.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-you-fired-a-tech-genius-04",
+          "dramaId": "you-fired-a-tech-genius",
+          "episodeNumber": 4,
+          "title": "Part 11: Checkmate in the Boardroom",
+          "synopsis": "Erik walks into the acquisition hearing as the majority buyer, leaving his former boss speechless.",
+          "durationSeconds": 330.8,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/you-fired-a-tech-genius.jpg",
+          "streamSources": [
+            {
+              "id": "ep-you-fired-a-tech-genius-04-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/5091_7467921573018733832_576x1024_You%20Fired%20A%20Tech%20Genius%20Part%2011%20%23fyp%20%23fypage%20%23fyppppppppppppppppppppppp%20%23tiktokd.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        }
+      ]
+    },
+    {
+      "drama": {
+        "id": "too-late-to-miss-me",
+        "title": "Too Late to Miss Me",
+        "synopsis": "Betrayed by hypocritical friends and a cruel inner circle, a quiet heiress walks away without looking back—returning on her own terms as karma catches up with every single traitor.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/too-late-to-miss-me.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/too-late-to-miss-me.jpg",
+        "genres": [
+          "Revenge",
+          "Drama",
+          "Suspense"
+        ],
+        "tags": [
+          "Karma",
+          "Betrayal",
+          "Glow Up"
+        ],
+        "totalEpisodes": 4,
+        "releaseYear": 2025,
+        "cast": [
+          "Hannah",
+          "Tyler",
+          "Madison"
+        ],
+        "isBookmarked": false,
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
+      },
+      "episodes": [
+        {
+          "id": "ep-too-late-to-miss-me-01",
+          "dramaId": "too-late-to-miss-me",
+          "episodeNumber": 1,
+          "title": "Chapter 1: Hypocritical Friends",
+          "synopsis": "A staged humiliation reveals the true faces of the friends she trusted most.",
+          "durationSeconds": 1406.13,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/too-late-to-miss-me.jpg",
+          "streamSources": [
+            {
+              "id": "ep-too-late-to-miss-me-01-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/6255_7598420378121178382_720x1280_Theme_%20Hypocritical%20Friends%20_%20Fake%20Friends%20%E2%96%B6%EF%B8%8F%F0%9F%8E%ACToo%20Late%20To%20Miss%20Me%20You%E2%80%99r.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-too-late-to-miss-me-02",
+          "dramaId": "too-late-to-miss-me",
+          "episodeNumber": 2,
+          "title": "Chapter 2: The Breaking Point",
+          "synopsis": "Pushed past her limit by relentless bullying, Hannah decides to sever every tie forever.",
+          "durationSeconds": 581.59,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/too-late-to-miss-me.jpg",
+          "streamSources": [
+            {
+              "id": "ep-too-late-to-miss-me-02-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/3509_7607458887729483021_720x1280_Theme_%20Being%20Bullied%20_%20Abuse%20%E2%96%B6%EF%B8%8F%F0%9F%8E%ACToo%20Late%20To%20Miss%20Me%20What%20did%20I%20do%20to%20dese.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-too-late-to-miss-me-03",
+          "dramaId": "too-late-to-miss-me",
+          "episodeNumber": 3,
+          "title": "Chapter 3: Rivalry & Revenge",
+          "synopsis": "When her rivals try to sabotage her comeback, Hannah exposes their lies in front of everyone.",
+          "durationSeconds": 564.78,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/too-late-to-miss-me.jpg",
+          "streamSources": [
+            {
+              "id": "ep-too-late-to-miss-me-03-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/1861_7599971208964214046_720x1280_Theme_%20Rivalry%20_%20Fight%20_%20Revenge%20%E2%96%B6%EF%B8%8F%F0%9F%8E%ACToo%20Late%20To%20Miss%20Me%20You%20two%20have%20no%20s.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-too-late-to-miss-me-04",
+          "dramaId": "too-late-to-miss-me",
+          "episodeNumber": 4,
+          "title": "Chapter 4: Retribution & Karma",
+          "synopsis": "Facing ruin, the people who drove her away beg for forgiveness—only to learn it is far too late.",
+          "durationSeconds": 538.98,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/too-late-to-miss-me.jpg",
+          "streamSources": [
+            {
+              "id": "ep-too-late-to-miss-me-04-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/2732_7600785510478482702_720x1280_Theme_%20Retribution%20_%20Karma%20_%20Consequences%20%E2%96%B6%EF%B8%8F%F0%9F%8E%ACToo%20Late%20To%20Miss%20Me%20This%20is.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        }
+      ]
+    },
+    {
+      "drama": {
+        "id": "breaking-my-bodyguard",
+        "title": "Breaking My Bodyguard",
+        "synopsis": "Assigned a stoic, fiercely protective bodyguard after threats against her family escalate, a rebellious heiress tries every trick to push him away—only to fall dangerously hard for him.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/breaking-my-bodyguard.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/breaking-my-bodyguard.jpg",
+        "genres": [
+          "Action",
+          "Romance",
+          "Suspense"
+        ],
+        "tags": [
+          "Bodyguard",
+          "Forbidden Love",
+          "Heiress"
+        ],
+        "totalEpisodes": 3,
+        "releaseYear": 2025,
+        "cast": [
+          "Mila",
+          "Dante",
+          "Julian"
+        ],
+        "isBookmarked": false,
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
+      },
+      "episodes": [
+        {
+          "id": "ep-breaking-my-bodyguard-01",
+          "dramaId": "breaking-my-bodyguard",
+          "episodeNumber": 1,
+          "title": "Episode 1: The Assignment",
+          "synopsis": "Dante lays down strict security rules that clash immediately with Mila's defiant streak.",
+          "durationSeconds": 49.04,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/breaking-my-bodyguard.jpg",
+          "streamSources": [
+            {
+              "id": "ep-breaking-my-bodyguard-01-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260611T141631Z/031_7650034159217315085_720x1280_Full%20Ep%20in%20Bio%21%20Watch%20the%20minidrama%20Breaking%20My%20Bodyguard%20for%20FREE.%20%F0%9F%8D%BFFind%20out.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-breaking-my-bodyguard-02",
+          "dramaId": "breaking-my-bodyguard",
+          "episodeNumber": 2,
+          "title": "Episode 2: Sorry About Dante",
+          "synopsis": "Caught between rival threats and growing attraction, Mila realizes Dante is hiding a dark past.",
+          "durationSeconds": 80.85,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/breaking-my-bodyguard.jpg",
+          "streamSources": [
+            {
+              "id": "ep-breaking-my-bodyguard-02-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260611T165926Z/413_7650034458732580110_720x1280_Full%20Ep%20in%20Bio%21%20Watch%20the%20minidrama%20Breaking%20My%20Bodyguard%20for%20FREE.%20%F0%9F%8D%BFFind%20out.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-breaking-my-bodyguard-03",
+          "dramaId": "breaking-my-bodyguard",
+          "episodeNumber": 3,
+          "title": "Episode 3: Crossing the Line",
+          "synopsis": "When danger hits home, professional distance shatters in a moment neither of them can take back.",
+          "durationSeconds": 57.63,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/breaking-my-bodyguard.jpg",
+          "streamSources": [
+            {
+              "id": "ep-breaking-my-bodyguard-03-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/3240_7650034045723626765_720x1280_Full%20Ep%20in%20Bio%21%20Watch%20the%20minidrama%20Breaking%20My%20Bodyguard%20for%20FREE.%20%F0%9F%8D%BFFind%20out.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        }
+      ]
+    },
+    {
+      "drama": {
+        "id": "forbidden-alpha",
+        "title": "The Forbidden Alpha",
+        "synopsis": "Bound by an ancient pack law that forbids them from ever being together, a sharp-tongued student discovers that the academy's most feared young Alpha has already marked her as his Luna.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/forbidden-alpha.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/forbidden-alpha.jpg",
+        "genres": [
+          "Werewolf",
+          "Fantasy",
+          "Romance"
+        ],
+        "tags": [
+          "Alpha",
+          "Fated Mates",
+          "Academy"
+        ],
+        "totalEpisodes": 3,
+        "releaseYear": 2025,
+        "cast": [
+          "Luna",
+          "Liam",
+          "Cole"
+        ],
+        "isBookmarked": false,
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
+      },
+      "episodes": [
+        {
+          "id": "ep-forbidden-alpha-01",
+          "dramaId": "forbidden-alpha",
+          "episodeNumber": 1,
+          "title": "Part 4: Marked as His Luna",
+          "synopsis": "Behind closed doors, Liam reveals the pack secret that links their destinies together.",
+          "durationSeconds": 101.9,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/forbidden-alpha.jpg",
+          "streamSources": [
+            {
+              "id": "ep-forbidden-alpha-01-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/5095_7379165261741559071_720x1280_The%20Forbidden%20Alpha%E2%99%A5%EF%B8%8F%20Part%204%20%23romance%20%23alpha%20%23forbiddenLove%20%23luna%20%23female%20%23m.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-forbidden-alpha-02",
+          "dramaId": "forbidden-alpha",
+          "episodeNumber": 2,
+          "title": "Part 5: Rival Pack Warning",
+          "synopsis": "Tension boils over in the academy corridor when an enemy wolf challenges Liam's claim.",
+          "durationSeconds": 71.73,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/forbidden-alpha.jpg",
+          "streamSources": [
+            {
+              "id": "ep-forbidden-alpha-02-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/6210_7380247985591962910_720x1280_The%20Forbidden%20Alpha%E2%99%A5%EF%B8%8F%20Part%205%20%23romance%20%23alpha%20%23forbiddenLove%20%23luna%20%23female%20%23m.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-forbidden-alpha-03",
+          "dramaId": "forbidden-alpha",
+          "episodeNumber": 3,
+          "title": "Part 10: Breaking the Pack Law",
+          "synopsis": "Refusing to hide any longer, the forbidden Alpha stands against his own elders for her.",
+          "durationSeconds": 84.15,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/forbidden-alpha.jpg",
+          "streamSources": [
+            {
+              "id": "ep-forbidden-alpha-03-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/5094_7383981641842150686_720x1280_The%20Forbidden%20Alpha%20Part%2010%20%23romance%20%23alpha%20%23forbiddenLove%20%23luna%20%23female%20%23modern.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        }
+      ]
+    },
+    {
+      "drama": {
+        "id": "privileged-nobles",
+        "title": "The Privileged Nobles",
+        "synopsis": "Inside an ultra-exclusive prep academy ruled by billionaire heirs, a scholarship newcomer refuses to kneel—igniting a fierce power struggle and an unexpected obsession with the school's cold prince.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/privileged-nobles.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/privileged-nobles.jpg",
+        "genres": [
+          "Romance",
+          "Campus",
+          "Drama"
+        ],
+        "tags": [
+          "Elite Academy",
+          "Heirs",
+          "Rivalry"
+        ],
+        "totalEpisodes": 3,
+        "releaseYear": 2025,
+        "cast": [
+          "Sebastian",
+          "Audrey",
+          "Julian"
+        ],
+        "isBookmarked": false,
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
+      },
+      "episodes": [
+        {
+          "id": "ep-privileged-nobles-01",
+          "dramaId": "privileged-nobles",
+          "episodeNumber": 1,
+          "title": "Episode 1: Rules of the Elite",
+          "synopsis": "Audrey steps onto the prep academy grounds and clashes immediately with its untouchable inner circle.",
+          "durationSeconds": 75.77,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/privileged-nobles.jpg",
+          "streamSources": [
+            {
+              "id": "ep-privileged-nobles-01-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/1887_7650364106133884173_720x1280_Name%F0%9F%91%89The%20Privileged%20Nobles%F0%9F%91%88%20Link%20in%20bio%20-%20Search%20%26%20Watch%20All%20Series%20on%20the.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-privileged-nobles-02",
+          "dramaId": "privileged-nobles",
+          "episodeNumber": 2,
+          "title": "Episode 2: The Heir's Ultimatum",
+          "synopsis": "Sebastian corners Audrey after class, issuing a challenge that puts her scholarship on the line.",
+          "durationSeconds": 112.45,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/privileged-nobles.jpg",
+          "streamSources": [
+            {
+              "id": "ep-privileged-nobles-02-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/4775_7651273223711001869_720x1280_Name%F0%9F%91%89The%20Privileged%20Nobles%F0%9F%91%88%20Link%20in%20bio%20-%20Search%20%26%20Watch%20All%20Series%20on%20the.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        },
+        {
+          "id": "ep-privileged-nobles-03",
+          "dramaId": "privileged-nobles",
+          "episodeNumber": 3,
+          "title": "Episode 3: Turning the Hierarchy",
+          "synopsis": "With the whole hall watching, Audrey refuses to back down—earning the respect of her fiercest rival.",
+          "durationSeconds": 101.75,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/privileged-nobles.jpg",
+          "streamSources": [
+            {
+              "id": "ep-privileged-nobles-03-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/6182_7651458874901269774_720x1280_Name%F0%9F%91%89The%20Privileged%20Nobles%F0%9F%91%88%20Link%20in%20bio%20-%20Search%20%26%20Watch%20All%20Series%20on%20the.mp4",
+              "format": "mp4",
+              "quality": "720p",
+              "isDefault": true
+            }
+          ],
+          "subtitles": [],
+          "isUnlocked": true,
+          "downloadState": "notDownloaded"
+        }
+      ]
+    },
+    {
+      "drama": {
+        "id": "queens-only-girl",
+        "title": "The Queen's Only Girl",
+        "synopsis": "Raised in the shadows of a high-society matriarch, the queen's fiercely guarded daughter steps into a cutthroat battle for inheritance where loyalty is scarce and every alliance carries a price.",
+        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/queens-only-girl.jpg",
+        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/queens-only-girl.jpg",
+        "genres": [
+          "Drama",
+          "Heiress",
+          "Revenge"
+        ],
+        "tags": [
+          "High Society",
+          "Power Play",
+          "Royalty"
+        ],
+        "totalEpisodes": 3,
+        "releaseYear": 2025,
+        "cast": [
+          "Queen Eleanor",
+          "Charlotte",
           "Marcus"
         ],
         "isBookmarked": false,
-        "createdAt": "2026-10-31T04:27:49Z",
-        "updatedAt": "2026-10-31T04:27:49Z"
+        "createdAt": "2026-12-08T17:48:17Z",
+        "updatedAt": "2026-12-08T17:48:17Z"
       },
       "episodes": [
         {
-          "id": "ep-reborn-rookie-01",
-          "dramaId": "reborn-rookie",
+          "id": "ep-queens-only-girl-01",
+          "dramaId": "queens-only-girl",
           "episodeNumber": 1,
-          "title": "Full Episode 1 Master Feature",
-          "synopsis": "52-minute full continuous feature of Jason using future insights to conquer the financial market from day one.",
-          "durationSeconds": 3115.9,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/reborn-rookie.jpg",
+          "title": "Episode 3: The Matriarch's Warning",
+          "synopsis": "Queen Eleanor delivers a chilling lesson on power as rivals circle the estate.",
+          "durationSeconds": 123.0,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/queens-only-girl.jpg",
           "streamSources": [
             {
-              "id": "ep-reborn-rookie-01-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/2249_7648988138160835847_576x1022_Reborn%20Rookie%20Full_Episode_01%20%23RebornRookie%20%23copyrightinfringement%20%23rightfulowne.mp4",
+              "id": "ep-queens-only-girl-01-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/2192_7650279100073954567_720x1280_The%20Queen%27s%20Only%20Girl_-%20EPISODE%203%E2%9D%A4%EF%B8%8F%E2%80%8D%F0%9F%94%A5%F0%9F%91%B8%20%F0%9F%93%B2%20Download%20DramaPops%20to%20wa.mp4",
               "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        }
-      ]
-    },
-    {
-      "drama": {
-        "id": "after-the-divorce",
-        "title": "After the Divorce, My Ex Moved Downstairs",
-        "synopsis": "Thinking divorce would finally set him free, arrogant billionaire Logan signs the papers—only to discover his brilliant ex-wife Maya bought the luxury penthouse directly downstairs.",
-        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/after-the-divorce.jpg",
-        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/after-the-divorce.jpg",
-        "genres": [
-          "Romance",
-          "Divorce",
-          "Billionaire"
-        ],
-        "tags": [
-          "Second Chance",
-          "Neighbors",
-          "Jealous Ex"
-        ],
-        "totalEpisodes": 3,
-        "releaseYear": 2024,
-        "cast": [
-          "Maya (Architect Heiress)",
-          "Logan (Billionaire Ex)",
-          "Oliver"
-        ],
-        "isBookmarked": false,
-        "createdAt": "2026-10-31T04:27:49Z",
-        "updatedAt": "2026-10-31T04:27:49Z"
-      },
-      "episodes": [
-        {
-          "id": "ep-after-the-divorce-01",
-          "dramaId": "after-the-divorce",
-          "episodeNumber": 1,
-          "title": "Moving In Downstairs",
-          "synopsis": "Logan runs into Maya at the lobby elevator, only to learn she now owns half the high-rise.",
-          "durationSeconds": 33.1,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/after-the-divorce.jpg",
-          "streamSources": [
-            {
-              "id": "ep-after-the-divorce-01-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260610T165533Z/040_7629950346986605840_1080x1920_After%20the%20divorce%E2%80%A6%20my%20ex%20moved%20downstairs%20%EF%BD%9C%20EP%2001%20I%20thought%20leaving%20him%20woul.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
+              "quality": "720p",
               "isDefault": true
             }
           ],
@@ -1036,19 +1632,19 @@
           "downloadState": "notDownloaded"
         },
         {
-          "id": "ep-after-the-divorce-02",
-          "dramaId": "after-the-divorce",
+          "id": "ep-queens-only-girl-02",
+          "dramaId": "queens-only-girl",
           "episodeNumber": 2,
-          "title": "The Billionaire Escort Aftermath",
-          "synopsis": "Maya arrives at the city benefit escorted by Logan's primary business rival.",
-          "durationSeconds": 287.36,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/after-the-divorce.jpg",
+          "title": "Episode 4: Seizing the Opportunity",
+          "synopsis": "Charlotte intercepts a secret backroom deal before her enemies can lock her out.",
+          "durationSeconds": 152.83,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/queens-only-girl.jpg",
           "streamSources": [
             {
-              "id": "ep-after-the-divorce-02-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/1047_7650130991440432397_720x1280_Ep%203_Part%203%20of%20The%20Billionaire%20Escort.%20Deal%20with%20the%20aftermath%20of%20the%20family%20din.mp4",
+              "id": "ep-queens-only-girl-02-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/2205_7650280147127405825_720x1280_The%20Queen%27s%20Only%20Girl_-%20EPISODE%204%E2%9D%A4%EF%B8%8F%E2%80%8D%F0%9F%94%A5%F0%9F%91%B8%20%F0%9F%93%B2%20Download%20DramaPops%20to%20wa.mp4",
               "format": "mp4",
-              "quality": "fhd1080p",
+              "quality": "720p",
               "isDefault": true
             }
           ],
@@ -1057,113 +1653,19 @@
           "downloadState": "notDownloaded"
         },
         {
-          "id": "ep-after-the-divorce-03",
-          "dramaId": "after-the-divorce",
+          "id": "ep-queens-only-girl-03",
+          "dramaId": "queens-only-girl",
           "episodeNumber": 3,
-          "title": "The Haughty CEO Begs",
-          "synopsis": "Logan breaks down his pride, begging Maya to give their marriage one more chance.",
-          "durationSeconds": 93.133,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/after-the-divorce.jpg",
+          "title": "Episode 6: Crown of Her Own",
+          "synopsis": "Refusing to remain a pawn, Charlotte claims her seat at the head of the table.",
+          "durationSeconds": 90.57,
+          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/queens-only-girl.jpg",
           "streamSources": [
             {
-              "id": "ep-after-the-divorce-03-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/1108_7529474947555675423_576x1024_Love%20After%20Quick%20Marriage_%20The%20Haughty%20CEO%20Now%20Begs%20for%20Affection%20_EPISODE%2072_%20%23.mp4",
+              "id": "ep-queens-only-girl-03-pri",
+              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260612T024747Z/2047_7650282940638743828_720x1280_The%20Queen%27s%20Only%20Girl_-%20EPISODE%206%E2%9D%A4%EF%B8%8F%E2%80%8D%F0%9F%94%A5%F0%9F%91%B8%20%F0%9F%93%B2%20Download%20DramaPops%20to%20wa.mp4",
               "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        }
-      ]
-    },
-    {
-      "drama": {
-        "id": "the-cleaner-billion-secret",
-        "title": "The Cleaner With A Billion-Dollar Secret",
-        "synopsis": "Working night shifts as an office cleaner to protect his grandmother, young Lucas discovers a flash drive containing a conspiracy to steal a billion dollars from his father's old company.",
-        "coverURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/the-cleaner-billion-secret.jpg",
-        "bannerURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/the-cleaner-billion-secret.jpg",
-        "genres": [
-          "Action",
-          "Mystery",
-          "Billionaire"
-        ],
-        "tags": [
-          "Secret Identity",
-          "Conspiracy",
-          "Family"
-        ],
-        "totalEpisodes": 3,
-        "releaseYear": 2024,
-        "cast": [
-          "Lucas (The Cleaner)",
-          "Seraphina (Board Member)",
-          "Director Sterling"
-        ],
-        "isBookmarked": false,
-        "createdAt": "2026-10-31T04:27:49Z",
-        "updatedAt": "2026-10-31T04:27:49Z"
-      },
-      "episodes": [
-        {
-          "id": "ep-the-cleaner-billion-secret-01",
-          "dramaId": "the-cleaner-billion-secret",
-          "episodeNumber": 1,
-          "title": "The Secret Revealed",
-          "synopsis": "While cleaning the CEO's office after hours, Lucas overhears the syndicate's takeover plot.",
-          "durationSeconds": 122.08,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/the-cleaner-billion-secret.jpg",
-          "streamSources": [
-            {
-              "id": "ep-the-cleaner-billion-secret-01-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260610T165533Z/021_7468646615230729502_576x1024_EP1%20_%20%E2%9D%A4%EF%B8%8F%E2%80%8D%F0%9F%94%A5NEW-Release%21%20-%E2%80%9CThe%20Cleaner%20With%20A%20Billion-Dollar%20Secret%E2%80%9D.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-the-cleaner-billion-secret-02",
-          "dramaId": "the-cleaner-billion-secret",
-          "episodeNumber": 2,
-          "title": "Forced to Love",
-          "synopsis": "Lucas is brought before the board of directors as Seraphina steps in to shield him.",
-          "durationSeconds": 114.5,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/the-cleaner-billion-secret.jpg",
-          "streamSources": [
-            {
-              "id": "ep-the-cleaner-billion-secret-02-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260610T165533Z/023_7506075125058407711_576x1024_Episode%201%20_%20%E2%9D%A4%EF%B8%8FMr.Musk%2CI%20am%20with%20your%20nephew%20now-%F0%9F%94%8E%E2%80%9CForced%20to%20Love.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
-              "isDefault": true
-            }
-          ],
-          "subtitles": [],
-          "isUnlocked": true,
-          "downloadState": "notDownloaded"
-        },
-        {
-          "id": "ep-the-cleaner-billion-secret-03",
-          "dramaId": "the-cleaner-billion-secret",
-          "episodeNumber": 3,
-          "title": "Love and Truth",
-          "synopsis": "Lucas reveals his true heritage as the rightful heir to the entire corporate empire.",
-          "durationSeconds": 236.2,
-          "thumbnailURL": "https://raw.githubusercontent.com/kurtapexlegends-bot/ykreels-ios/main/covers/the-cleaner-billion-secret.jpg",
-          "streamSources": [
-            {
-              "id": "ep-the-cleaner-billion-secret-03-fhd",
-              "url": "https://huggingface.co/datasets/Orannue/data_vertical/resolve/main/tiktok/20260610T165533Z/032_7477851707653786896_576x1024_%F0%9F%93%BA%20The%20DUBBED%EF%BC%81%E3%80%90Love%20at%20Fifty%20%E3%80%91EP%2001%20%F0%9F%8F%98%20%E2%8F%ACDownload%20the%20FlickReels%20APP.mp4",
-              "format": "mp4",
-              "quality": "fhd1080p",
+              "quality": "720p",
               "isDefault": true
             }
           ],

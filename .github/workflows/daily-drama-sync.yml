@@ -11,30 +11,40 @@ permissions:
 
 jobs:
   aggregate-streams:
-    name: Ingest & Validate Drama Streams
+    name: Discover, Validate & Sync Vertical Dramas
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout Codebase
-      uses: actions/checkout@v4
+      - name: Checkout Codebase
+        uses: actions/checkout@v4
 
-    - name: Set up Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.11'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-    - name: Run Drama Stream Aggregator
-      run: |
-        python scripts/drama_aggregator.py --output catalog.json --validate
+      - name: Install Media & Image Dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --quiet pillow
 
-    - name: Commit & Push Updated Catalog
-      run: |
-        git config user.name "github-actions[bot]"
-        git config user.email "github-actions[bot]@users.noreply.github.com"
-        if ! git diff --quiet catalog.json; then
-          git add catalog.json
-          git commit -m "chore(catalog): auto-sync daily drama streams [skip ci]"
-          git push origin main
-        else
-          echo "Catalog is already up to date. No changes to commit."
-        fi
+      - name: Run Automated Vertical Drama Aggregator
+        run: |
+          python scripts/drama_aggregator.py \
+            --output catalog.json \
+            --discover \
+            --validate \
+            --generate-covers
+
+      - name: Commit & Push Updated Catalog and Covers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet catalog.json covers Sources/ReelApp/Assets.xcassets || [ -n "$(git ls-files --others --exclude-standard covers Sources/ReelApp/Assets.xcassets)" ]; then
+            git add catalog.json covers Sources/ReelApp/Assets.xcassets
+            git commit -m "chore(catalog): auto-sync verified vertical dramas [skip ci]"
+            git push origin main
+          else
+            echo "Catalog and covers are already up to date. No changes to commit."
+          fi

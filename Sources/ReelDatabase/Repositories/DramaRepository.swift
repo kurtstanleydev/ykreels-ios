@@ -43,10 +43,10 @@ public final class DramaRepository: Sendable {
         }
     }
 
-    /// Fetches all dramas ordered by creation date descending.
+    /// Fetches all dramas ordered by creation date descending, preserving insertion order on ties.
     public func fetchAllDramas() throws -> [Drama] {
         try database.reader.read { db in
-            let rows = try Row.fetchAll(db, sql: "SELECT * FROM dramas ORDER BY created_at DESC")
+            let rows = try Row.fetchAll(db, sql: "SELECT * FROM dramas ORDER BY created_at DESC, rowid ASC")
             return rows.compactMap { parseDrama(from: $0) }
         }
     }
@@ -60,38 +60,25 @@ public final class DramaRepository: Sendable {
             let tokens = trimmed.components(separatedBy: CharacterSet.alphanumerics.inverted)
                 .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
                 .filter { $0.count >= 2 }
-
-            guard !tokens.isEmpty else {
-                let pattern = "%\(trimmed)%"
-                let rows = try Row.fetchAll(
-                    db,
-                    sql: """
-                    SELECT * FROM dramas
-                    WHERE title LIKE ? OR synopsis LIKE ? OR "cast" LIKE ? OR genres LIKE ?
-                    ORDER BY created_at DESC
-                    """,
-                    arguments: [pattern, pattern, pattern, pattern]
-                )
-                return rows.compactMap { parseDrama(from: $0) }
-            }
+            let searchTerms = tokens.isEmpty ? [trimmed] : tokens
 
             var conditions: [String] = []
             var arguments: [DatabaseValueConvertible] = []
-            for token in tokens {
-                let pat = "%\(token)%"
+            for term in searchTerms {
+                let pat = "%\(term)%"
                 conditions.append("(title LIKE ? OR synopsis LIKE ? OR \"cast\" LIKE ? OR genres LIKE ?)")
                 arguments.append(contentsOf: [pat, pat, pat, pat])
             }
 
-            let sql = "SELECT * FROM dramas WHERE \(conditions.joined(separator: " OR ")) ORDER BY created_at DESC"
+            let sql = "SELECT * FROM dramas WHERE \(conditions.joined(separator: " OR ")) ORDER BY created_at DESC, rowid ASC"
             let rows = try Row.fetchAll(db, sql: sql, arguments: StatementArguments(arguments))
             return rows.compactMap { parseDrama(from: $0) }
         }
     }
 
-    /// Toggles bookmark state for a drama.
+    /// Toggles bookmark state for a drama, persists to SQLite, and broadcasts catalog update.
     public func toggleBookmark(dramaId: String) throws -> Bool {
-        try database.writer.write { db in
+        let updatedState = try database.writer.write { db -> Bool in
             try db.execute(
                 sql: "UPDATE dramas SET is_bookmarked = NOT is_bookmarked, updated_at = ? WHERE id = ?",
                 arguments: [Date(), dramaId]
@@ -99,6 +86,10 @@ public final class DramaRepository: Sendable {
             let row = try Row.fetchOne(db, sql: "SELECT is_bookmarked FROM dramas WHERE id = ?", arguments: [dramaId])
             return (row?["is_bookmarked"] as Bool?) ?? false
         }
+        DispatchQueue.main.async {
+            NotificationCenter.default.post(name: .dramaCatalogDidUpdate, object: nil)
+        }
+        return updatedState
     }
 
     // MARK: - Episode Operations
@@ -236,67 +227,58 @@ public final class DramaRepository: Sendable {
 
     // MARK: - Private Helpers
 
-    internal func executeUpsertDrama(_ db: Database, drama: Drama) throws {
+    internal func executeUpsertDrama(_ db: Database, drama: Drama, preserveBookmark: Bool = false) throws {
+        let bookmarkClause = preserveBookmark ? "" : "is_bookmarked = excluded.is_bookmarked,\n                "
+        let sql = """
+        INSERT INTO dramas (id, title, synopsis, cover_url, banner_url, genres, tags, total_episodes, release_year, "cast", is_bookmarked, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(id) DO UPDATE SET
+            title = excluded.title,
+            synopsis = excluded.synopsis,
+            cover_url = excluded.cover_url,
+            banner_url = excluded.banner_url,
+            genres = excluded.genres,
+            tags = excluded.tags,
+            total_episodes = excluded.total_episodes,
+            release_year = excluded.release_year,
+            "cast" = excluded."cast",
+            \(bookmarkClause)updated_at = excluded.updated_at
+        """
         try db.execute(
-            sql: """
-            INSERT INTO dramas (id, title, synopsis, cover_url, banner_url, genres, tags, total_episodes, release_year, "cast", is_bookmarked, created_at, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(id) DO UPDATE SET
-                title = excluded.title,
-                synopsis = excluded.synopsis,
-                cover_url = excluded.cover_url,
-                banner_url = excluded.banner_url,
-                genres = excluded.genres,
-                tags = excluded.tags,
-                total_episodes = excluded.total_episodes,
-                release_year = excluded.release_year,
-                "cast" = excluded."cast",
-                is_bookmarked = excluded.is_bookmarked,
-                updated_at = excluded.updated_at
-            """,
+            sql: sql,
             arguments: [
-                drama.id,
-                drama.title,
-                drama.synopsis,
-                drama.coverURL?.absoluteString,
-                drama.bannerURL?.absoluteString,
+                drama.id, drama.title, drama.synopsis,
+                drama.coverURL?.absoluteString, drama.bannerURL?.absoluteString,
                 (try? String(data: JSONEncoder().encode(drama.genres), encoding: .utf8)) ?? "[]",
                 (try? String(data: JSONEncoder().encode(drama.tags), encoding: .utf8)) ?? "[]",
-                drama.totalEpisodes,
-                drama.releaseYear,
+                drama.totalEpisodes, drama.releaseYear,
                 (try? String(data: JSONEncoder().encode(drama.cast), encoding: .utf8)) ?? "[]",
-                drama.isBookmarked,
-                drama.createdAt,
-                drama.updatedAt
+                drama.isBookmarked, drama.createdAt, drama.updatedAt
             ]
         )
     }
 
-    internal func executeUpsertEpisode(_ db: Database, episode: Episode) throws {
+    internal func executeUpsertEpisode(_ db: Database, episode: Episode, preserveDownloadState: Bool = false) throws {
+        let downloadClause = preserveDownloadState ? "" : ",\n            download_state_json = excluded.download_state_json"
+        let sql = """
+        INSERT INTO episodes (id, drama_id, episode_number, title, synopsis, duration_seconds, thumbnail_url, stream_sources_json, subtitles_json, is_unlocked, download_state_json)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(id) DO UPDATE SET
+            drama_id = excluded.drama_id,
+            episode_number = excluded.episode_number,
+            title = excluded.title,
+            synopsis = excluded.synopsis,
+            duration_seconds = excluded.duration_seconds,
+            thumbnail_url = excluded.thumbnail_url,
+            stream_sources_json = excluded.stream_sources_json,
+            subtitles_json = excluded.subtitles_json,
+            is_unlocked = excluded.is_unlocked\(downloadClause)
+        """
         try db.execute(
-            sql: """
-            INSERT INTO episodes (id, drama_id, episode_number, title, synopsis, duration_seconds, thumbnail_url, stream_sources_json, subtitles_json, is_unlocked, download_state_json)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(id) DO UPDATE SET
-                drama_id = excluded.drama_id,
-                episode_number = excluded.episode_number,
-                title = excluded.title,
-                synopsis = excluded.synopsis,
-                duration_seconds = excluded.duration_seconds,
-                thumbnail_url = excluded.thumbnail_url,
-                stream_sources_json = excluded.stream_sources_json,
-                subtitles_json = excluded.subtitles_json,
-                is_unlocked = excluded.is_unlocked,
-                download_state_json = excluded.download_state_json
-            """,
+            sql: sql,
             arguments: [
-                episode.id,
-                episode.dramaId,
-                episode.episodeNumber,
-                episode.title,
-                episode.synopsis,
-                episode.durationSeconds,
-                episode.thumbnailURL?.absoluteString,
+                episode.id, episode.dramaId, episode.episodeNumber, episode.title, episode.synopsis,
+                episode.durationSeconds, episode.thumbnailURL?.absoluteString,
                 (try? String(data: JSONEncoder().encode(episode.streamSources), encoding: .utf8)) ?? "[]",
                 (try? String(data: JSONEncoder().encode(episode.subtitles), encoding: .utf8)) ?? "[]",
                 episode.isUnlocked,
@@ -305,7 +287,7 @@ public final class DramaRepository: Sendable {
         )
     }
 
-    private func parseDrama(from row: Row) -> Drama? {
+    internal func parseDrama(from row: Row) -> Drama? {
         guard let id: String = row["id"],
               let title: String = row["title"],
               let synopsis: String = row["synopsis"] else { return nil }
