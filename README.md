@@ -1,10 +1,6 @@
 <div align="center">
 
-<img src="Sources/ReelApp/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png" alt="YKReels App Icon" width="104" />
-
-<h1>YKReels</h1>
-
-<p><em>Zero coin timers. Zero locked Episode 8 cliffhangers. Zero banner ads.<br />Just 9:16 vertical micro-dramas on True Black OLED with Sakura Pink glass.</em></p>
+<img src=".github/readme-banner.svg" alt="YKReels — Zero-Paywall Native iOS Vertical Short-Drama Player" width="100%" />
 
 <p>
   <a href="#the-3-slot-film-reel">Player Engine</a>
