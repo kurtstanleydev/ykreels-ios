@@ -1,21 +1,19 @@
 <div align="center">
 
-<img src="Sources/ReelApp/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png" alt="YKReels App Icon" width="110" />
+<img src="Sources/ReelApp/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png" alt="YKReels App Icon" width="104" />
 
 <h1>YKReels</h1>
 
-<p><strong>Native iOS 17+ &amp; iPadOS vertical short-drama player — zero paywalls, zero coin economies, zero ads.</strong></p>
+<p><em>Zero coin timers. Zero locked Episode 8 cliffhangers. Zero banner ads.<br />Just 9:16 vertical micro-dramas on True Black OLED with Sakura Pink glass.</em></p>
 
 <p>
-  <a href="#design-language">Design Language</a>
+  <a href="#the-3-slot-film-reel">Player Engine</a>
   &nbsp;&middot;&nbsp;
-  <a href="#performance-budgets">Performance Budgets</a>
+  <a href="#now-showing-out-of-the-box">Catalog</a>
   &nbsp;&middot;&nbsp;
-  <a href="#modular-architecture">Architecture</a>
+  <a href="#7-target-swift-architecture">Architecture</a>
   &nbsp;&middot;&nbsp;
-  <a href="#daily-drama-catalog-pipeline">Catalog Pipeline</a>
-  &nbsp;&middot;&nbsp;
-  <a href="#building--sideloading">Build &amp; Sideload</a>
+  <a href="#build--sideload">Build &amp; Sideload</a>
 </p>
 
 <table>
@@ -31,71 +29,62 @@
 
 ---
 
-Short-form vertical drama apps are usually buried under coin timers, locked episode walls, and flashing overlays. **YKReels** (`com.ykreels.app`) strips all of that away into a pure **SwiftUI + AVFoundation** native experience engineered for 120Hz ProMotion displays and tight mobile memory budgets.
+Every mainstream short-drama app turns a 90-second episode into a slot machine of coins, paywalls, and blinking popups. **YKReels** (`com.ykreels.app`) is a pure native **SwiftUI + AVFoundation** vertical drama player for **iOS 17+** and **iPadOS 17+** built around a single rule: strip away everything except the story.
 
-## Design Language
+### Palette & Cinema HUD
+- `#000000` **True Black OLED** backdrop · `#FF8DA1` **Soft Pastel Sakura Pink** primary accent · `#FFB3C1` **Sakura Mist** highlights
+- `.ultraThinMaterial` floating action rail with `0.5pt` specular edges and `Animation.spring(response: 0.32, dampingFraction: 0.82)` vertical swipe physics
+- **3-Second Auto-Hide:** After 3 seconds of playback, the minimal HUD (`Title`, `Ep 1 / 25` glass pill, scrubber) dissolves completely so full-bleed 9:16 video owns the screen.
 
-- **True Black OLED + Sakura Pink** — Pure `#000000` canvas accented with Soft Pastel Sakura Pink (`#FF8DA1`) and subtle atmospheric glow.
-- **Apple Glassmorphism** — `.ultraThinMaterial` floating action rails, `0.5pt` specular borders, and frosted episode drawers.
-- **Auto-Hiding Cinema HUD** — Only the essentials stay on screen (Title, compact `Ep 1 / 25` glass pill, scrubber); after 3 seconds of inactivity the HUD fades out completely so 9:16 video owns the entire viewport.
-- **Spring Gesture Paging** — Vertical swipe transitions tuned to `Animation.spring(response: 0.32, dampingFraction: 0.82)` without per-frame dynamic blur thrashing.
+## The 3-Slot Film Reel
 
-## Performance Budgets
+Instead of leaking video decoders as you binge-swipe through episodes, [`PlayerPoolCoordinator`](Sources/ReelPlayer/PlayerPoolCoordinator.swift) enforces a strict three-slot sliding window:
 
-| Subsystem | Hard Constraint | Implementation |
+```text
+  ┌─────────────────────┐     ┌─────────────────────────┐     ┌─────────────────────┐
+  │  PREVIOUS EPISODE   │ ◄── │     CURRENT EPISODE     │ ──► │    NEXT EPISODE     │
+  │  Warm Rewind Slot   │     │   Active 9:16 Playback  │     │  Pre-Buffered 5–10s │
+  └─────────────────────┘     └─────────────────────────┘     └─────────────────────┘
+        Swipe past window -> immediate pause, layer detach & decoder release
+```
+
+| Hard Budget | Ceiling | How It's Enforced |
 | :--- | :--- | :--- |
-| **Active `AVPlayer` Pool** | Max **3 players** (`Prev`, `Current`, `Next`) | `PlayerPoolCoordinator` pre-buffers adjacent episodes and immediately tears down off-window decoders |
-| **Runtime Memory** | **`< 80 MB` RAM** | Immediate layer detachment and observation cleanup on swipe |
-| **Offline Disk Cache** | **`250 MB` LRU ceiling** | `EpisodeDownloadManager` auto-evicts oldest unpinned chunks; one-tap cache flush in Library |
-| **Persistence** | **SQLite WAL + FTS5** | Single external package (`GRDB.swift`) with throttled playback-progress writes |
-| **Code Hygiene** | **`< 400` LOC / file** | Modular Swift Package Manager targets, `< 200` LOC coordinators, `< 35` LOC handlers |
+| **Active `AVPlayer` Instances** | `<= 3` players | Strictly `Previous`, `Current`, `Next` |
+| **Playback RAM** | `< 80 MB` | Immediate decoder & observer teardown on off-screen slots |
+| **Offline Disk Cache** | `250 MB` LRU | `EpisodeDownloadManager` auto-evicts oldest unpinned chunks + 1-tap flush |
+| **External Dependencies** | **1** (`GRDB.swift`) | SQLite WAL + FTS5 search; everything else is native Apple frameworks |
+| **Code Discipline** | `< 400` LOC / file | `< 200` LOC coordinators, `< 35` LOC handlers |
 
-## Modular Architecture
+## Now Showing Out of the Box
 
-YKReels is organized into **7 Swift Package Manager modules** assembled into an iOS app via XcodeGen ([`project.yml`](project.yml)):
+- **Pre-Seeded Flagship Miniseries:** All 25 episodes of *"Wrong Match, Right Crush"* ship unlocked immediately inside [`WrongMatchRightCrushData.swift`](Sources/ReelEngine/Curated/WrongMatchRightCrushData.swift) alongside curated vertical dramas.
+- **Zero-Cost Daily Catalog Sync:** [`.github/workflows/daily-drama-sync.yml`](.github/workflows/daily-drama-sync.yml) runs [`scripts/drama_aggregator.py`](scripts/drama_aggregator.py) every day to verify streams and update [`catalog.json`](catalog.json) — synced directly by `RemoteCatalogSyncService` in the Library tab with zero server hosting costs.
+
+## 7-Target Swift Architecture
 
 ```mermaid
 flowchart TD
-  App["ReelApp<br/>@main YKReelsApp & Assets"] --> UI["ReelUI<br/>Feed · Explore · Library · Navigation"]
+  App["ReelApp<br/>@main YKReelsApp & Assets"] --> UI["ReelUI<br/>PlayerFeed · Explore · Library"]
   UI --> Player["ReelPlayer<br/>3-Slot AVPlayer Pool"]
   UI --> Engine["ReelEngine<br/>Curated & Remote Catalog Sync"]
-  UI --> Download["ReelDownload<br/>Background Downloads & 250MB LRU"]
+  UI --> Download["ReelDownload<br/>Background Tasks & 250MB LRU"]
   UI --> DB["ReelDatabase<br/>GRDB SQLite WAL + FTS5"]
-  Engine --> DB
-  Download --> DB
-  Player --> Core["ReelCore<br/>Models · ReelTheme · Errors"]
-  Engine --> Core
-  Download --> Core
-  DB --> Core
+  Engine & Download --> DB
+  Player & Engine & Download & DB --> Core["ReelCore<br/>Models · ReelTheme · Errors"]
 ```
 
-- **Flagship Pre-Seeded Miniseries:** Ships unlocked out of the box with all 25 episodes of *"Wrong Match, Right Crush"* (`WrongMatchRightCrushData.swift`), alongside curated vertical dramas and live remote catalog sync (`RemoteCatalogSyncService`).
+## Build & Sideload
 
-## Daily Drama Catalog Pipeline
-
-A zero-cost GitHub Actions workflow ([`.github/workflows/daily-drama-sync.yml`](.github/workflows/daily-drama-sync.yml)) runs [`scripts/drama_aggregator.py`](scripts/drama_aggregator.py) daily to verify streams and update [`catalog.json`](catalog.json), which the iOS app syncs directly on demand from the Library tab.
-
-## Building & Sideloading
-
-### Requirements
-- macOS with **Xcode 16+** (Swift 5.10 / Swift 6)
-- **iOS 17.0+** / **iPadOS 17.0+** target
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen) (to generate `YKReels.xcodeproj` from `project.yml`)
-
-### Build & Test Locally
+Requires macOS, **Xcode 16+** (`iOS 17.0+`), and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```bash
 git clone https://github.com/kurtstanleydev/ykreels-ios.git
 cd ykreels-ios
 
-# Run Swift Package unit tests (Catalog, Repository, Download Manager, Player Pool, Sync)
-swift test
-
-# Generate the Xcode project and open in Xcode
-xcodegen generate
+swift test           # Run Catalog, Repository, Download, Player Pool & Sync tests
+xcodegen generate    # Generate YKReels.xcodeproj from project.yml
 open YKReels.xcodeproj
 ```
 
-### CI & Sideloading
-
-[`.github/workflows/build-and-test.yml`](.github/workflows/build-and-test.yml) compiles, runs `ReelTests`, and packages unsigned `.ipa` builds ready for **AltStore**, **SideStore**, **Sideloadly**, or **TrollStore** with zero developer hosting costs.
+[`.github/workflows/build-and-test.yml`](.github/workflows/build-and-test.yml) builds and tests automatically, outputting unsigned `.ipa` packages ready for **AltStore**, **SideStore**, **Sideloadly**, or **TrollStore**.
